@@ -1,0 +1,40 @@
+.sp-box, .sp-verdict, .sp-bom { border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 20px; background: #ffffff; color: #0f172a; margin: 1.5rem 0; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05); position: relative; }
+.sp-badge { display: inline-block; background: linear-gradient(135deg, #6d28d9 0%, #4f46e5 100%); color: #ffffff; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 3px 10px; border-radius: 99px; margin-bottom: 10px; }
+.sp-badge-inline { margin-bottom: 4px; font-size: 10px; padding: 2px 8px; }
+.sp-box-grid { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+.sp-box-media { flex: 0 0 150px; display: flex; align-items: center; justify-content: center; background: #f8fafc; border-radius: 10px; padding: 10px; }
+.sp-box-media img { max-width: 100%; height: auto; max-height: 150px; object-fit: contain; }
+.sp-box-body { flex: 1 1 260px; }
+.sp-title, .sp-pick-title { margin: 0 0 8px; font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
+.sp-title a, .sp-pick-title a, .sp-cmp-title { color: inherit; text-decoration: none; }
+.sp-specs { margin: 0 0 14px; padding-left: 18px; color: #475569; font-size: 0.92rem; line-height: 1.55; }
+.sp-box-foot, .sp-pick-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.sp-price { font-size: 1.15rem; font-weight: 800; color: #0f172a; }
+.sp-cta { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%); color: #ffffff !important; font-weight: 700; font-size: 0.9rem; padding: 10px 18px; border-radius: 8px; text-decoration: none !important; transition: transform .15s ease, filter .15s ease; }
+.sp-cta:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.sp-cta-sm { padding: 7px 14px; font-size: 0.84rem; }
+.sp-picks-wrap { margin: 1.5rem 0; }
+.sp-section-head h3 { margin: 0 0 12px; font-size: 1.2rem; font-weight: 800; }
+.sp-picks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.sp-pick-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; background: #fff; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04); }
+.sp-pick-img { display: flex; justify-content: center; background: #f8fafc; border-radius: 8px; padding: 10px; margin-bottom: 12px; }
+.sp-pick-img img { max-height: 120px; width: auto; object-fit: contain; }
+.sp-pick-note { font-size: 0.88rem; color: #475569; margin: 0 0 10px; flex: 1; }
+.sp-compare-wrap { overflow-x: auto; margin: 1.5rem 0; border: 1px solid #e2e8f0; border-radius: 12px; }
+.sp-compare-table { width: 100%; border-collapse: collapse; background: #fff; font-size: 0.92rem; text-align: left; }
+.sp-compare-table th { background: #0f172a; color: #fff; padding: 12px 14px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: .05em; }
+.sp-compare-table td { padding: 12px 14px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+.sp-row-highlight { background: #f5f3ff; }
+.sp-cmp-prod { display: flex; align-items: center; gap: 10px; }
+.sp-cmp-prod img { width: 52px; height: 52px; object-fit: contain; border-radius: 6px; background: #fff; border: 1px solid #e2e8f0; padding: 2px; }
+.sp-rating { font-weight: 700; color: #d97706; }
+.sp-price-sm { font-weight: 700; color: #0f172a; margin-top: 2px; }
+.sp-pros-cons { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 14px 0; }
+.sp-col { padding: 12px 14px; border-radius: 10px; font-size: 0.9rem; }
+.sp-pros { background: #ecfdf5; border: 1px solid #a7f3d0; }
+.sp-cons { background: #fff1f2; border: 1px solid #fecdd3; }
+.sp-col ul { margin: 8px 0 0; padding-left: 18px; }
+.sp-bom-list { list-style: none; margin: 10px 0 0; padding: 0; }
+.sp-bom-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.92rem; }
+.sp-bom-right { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+.sp-disclosure { font-size: 0.78rem; color: #64748b; margin: 0.5rem 0 1.25rem; font-style: italic; }
