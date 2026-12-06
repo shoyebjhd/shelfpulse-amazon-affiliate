@@ -148,4 +148,40 @@
       a.click();
     });
   }
+
+  var searchInput = document.getElementById('sp-catalog-search');
+  if (searchInput) {
+    searchInput.addEventListener('input', function () {
+      var q = searchInput.value.trim().toLowerCase();
+      document.querySelectorAll('#sp-catalog-table tbody tr[data-sp-row]').forEach(function (tr) {
+        var hay = tr.getAttribute('data-sp-row') || '';
+        tr.style.display = (!q || hay.indexOf(q) !== -1) ? '' : 'none';
+      });
+    });
+  }
+
+  var importToggle = document.getElementById('sp-import-toggle-btn');
+  var importBox = document.getElementById('sp-import-box');
+  if (importToggle && importBox) {
+    importToggle.addEventListener('click', function () {
+      importBox.hidden = !importBox.hidden;
+    });
+  }
+
+  var importRun = document.getElementById('sp-import-run-btn');
+  var importTxt = document.getElementById('sp-import-json-txt');
+  if (importRun && importTxt) {
+    importRun.addEventListener('click', function () {
+      var payload = importTxt.value.trim();
+      if (!payload) { showToast('Paste valid JSON array first.'); return; }
+      importRun.disabled = true;
+      postAjax('shelfpulse_import_json', { payload: payload }, function (res) {
+        importRun.disabled = false;
+        showToast((res && res.data && res.data.message) || 'Imported');
+        if (res && res.success) {
+          setTimeout(function () { window.location.reload(); }, 450);
+        }
+      });
+    });
+  }
 })();

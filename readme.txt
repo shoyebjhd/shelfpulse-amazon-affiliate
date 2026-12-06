@@ -4,7 +4,7 @@ Tags: amazon affiliate, affiliate links, comparison table, product box, monetiza
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,6 +52,11 @@ No. Frontend CSS and beacon JS are less than 5 KB combined and only enqueue on p
 4. Responsive Comparison Table and Quick Picks frontend showcase cards.
 
 == Changelog ==
+
+= 1.1.0 =
+* Added Bulk JSON Catalog Importer so editors can import curated Amazon ASIN arrays in one click.
+* Added live catalog search/filter bar for instant ASIN and badge lookup.
+* Improved WP-Admin mobile and tablet responsiveness (`<= 782px`) with single-column studio grid stacking.
 
 = 1.0.0 =
 * Initial open-source release featuring Catalog Manager, 5 shortcodes, Geo Storefront routing, ASIN & image CDN Health Scanner, 1-click tag repair, and cookieless click telemetry charts.

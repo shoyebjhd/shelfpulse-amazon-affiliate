@@ -21,6 +21,7 @@ class ShelfPulse_Admin {
 		add_action( 'wp_ajax_shelfpulse_save_product', array( __CLASS__, 'ajax_save_product' ) );
 		add_action( 'wp_ajax_shelfpulse_delete_product', array( __CLASS__, 'ajax_delete_product' ) );
 		add_action( 'wp_ajax_shelfpulse_seed_demo', array( __CLASS__, 'ajax_seed_demo' ) );
+		add_action( 'wp_ajax_shelfpulse_import_json', array( __CLASS__, 'ajax_import_json' ) );
 		add_action( 'wp_ajax_shelfpulse_run_health', array( __CLASS__, 'ajax_run_health' ) );
 		add_action( 'wp_ajax_shelfpulse_repair_post', array( __CLASS__, 'ajax_repair_post' ) );
 	}
@@ -258,6 +259,51 @@ class ShelfPulse_Admin {
 	}
 
 	/**
+	 * AJAX: Bulk import catalog items from a JSON array payload.
+	 */
+	public static function ajax_import_json() {
+		self::guard_ajax();
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified via guard_ajax().
+		$raw_json = (string) wp_unslash( $_POST['payload'] ?? '' );
+		$decoded  = json_decode( $raw_json, true );
+		if ( ! is_array( $decoded ) ) {
+			wp_send_json_error( array( 'message' => __( 'Invalid JSON format. Expected an array of product objects.', 'shelfpulse' ) ), 400 );
+		}
+
+		$catalog  = shelfpulse_get_catalog();
+		$imported = 0;
+		foreach ( $decoded as $row ) {
+			if ( ! is_array( $row ) ) {
+				continue;
+			}
+			$asin = shelfpulse_sanitize_asin( (string) ( $row['asin'] ?? '' ) );
+			if ( '' === $asin ) {
+				continue;
+			}
+			$norm = shelfpulse_normalize_product( $row );
+			if ( '' === $norm['title'] ) {
+				continue;
+			}
+			$catalog[ $asin ] = $norm;
+			++$imported;
+		}
+		if ( 0 === $imported ) {
+			wp_send_json_error( array( 'message' => __( 'No valid ASIN + title entries found inside JSON.', 'shelfpulse' ) ), 400 );
+		}
+		update_option( SHELFPULSE_OPT_CATALOG, $catalog, false );
+		wp_send_json_success(
+			array(
+				'imported' => $imported,
+				'message'  => sprintf(
+					/* translators: %d: number of Amazon catalog products imported via JSON. */
+					__( 'Imported %d product(s) into ShelfPulse catalog.', 'shelfpulse' ),
+					$imported
+				),
+			)
+		);
+	}
+
+	/**
 	 * AJAX: Execute immediate ASIN & affiliate link compliance audit.
 	 */
 	public static function ajax_run_health() {
@@ -444,17 +490,30 @@ class ShelfPulse_Admin {
 					<div class="sp-panel">
 						<div class="sp-panel-head">
 							<h2><?php esc_html_e( 'Catalog Library & Shortcode Builder', 'shelfpulse' ); ?></h2>
-							<?php if ( '' !== $sample_ids ) : ?>
-								<button type="button" class="sp-btn-sm sp-copy-btn" data-copy='[shelfpulse_compare ids="<?php echo esc_attr( $sample_ids ); ?>"]'><?php esc_html_e( 'Copy Compare Table Shortcode', 'shelfpulse' ); ?></button>
-							<?php endif; ?>
+							<div class="sp-row-actions">
+								<button type="button" class="sp-btn-sm" id="sp-import-toggle-btn"><?php esc_html_e( 'Import JSON', 'shelfpulse' ); ?></button>
+								<?php if ( '' !== $sample_ids ) : ?>
+									<button type="button" class="sp-btn-sm sp-copy-btn" data-copy='[shelfpulse_compare ids="<?php echo esc_attr( $sample_ids ); ?>"]'><?php esc_html_e( 'Copy Compare Table Shortcode', 'shelfpulse' ); ?></button>
+								<?php endif; ?>
+							</div>
+						</div>
+						<div id="sp-import-box" class="sp-import-box" hidden>
+							<label for="sp-import-json-txt"><strong><?php esc_html_e( 'Paste ShelfPulse JSON Array:', 'shelfpulse' ); ?></strong></label>
+							<textarea id="sp-import-json-txt" rows="4" placeholder='[{"asin":"B09V3KXJPB","title":"4K Studio Monitor","badge":"Top Pick","price":"$399"}]'></textarea>
+							<div class="sp-row-actions">
+								<button type="button" class="sp-btn-sm" id="sp-import-run-btn"><?php esc_html_e( 'Import Catalog Items', 'shelfpulse' ); ?></button>
+							</div>
 						</div>
 						<?php if ( empty( $catalog ) ) : ?>
 							<div class="sp-empty">
 								<p><?php esc_html_e( 'Your ShelfPulse catalog is empty. Click "Load Demo Kit" above or save your first ASIN on the left.', 'shelfpulse' ); ?></p>
 							</div>
 						<?php else : ?>
+							<div class="sp-search-bar">
+								<input type="search" id="sp-catalog-search" placeholder="<?php esc_attr_e( 'Filter catalog by ASIN, title, or badge...', 'shelfpulse' ); ?>" aria-label="<?php esc_attr_e( 'Filter ShelfPulse catalog', 'shelfpulse' ); ?>">
+							</div>
 							<div class="sp-table-wrap">
-								<table class="sp-table">
+								<table class="sp-table" id="sp-catalog-table">
 									<thead>
 										<tr>
 											<th><?php esc_html_e( 'ASIN', 'shelfpulse' ); ?></th>
@@ -465,7 +524,7 @@ class ShelfPulse_Admin {
 									</thead>
 									<tbody>
 										<?php foreach ( $catalog as $asin => $item ) : ?>
-											<tr>
+											<tr data-sp-row="<?php echo esc_attr( strtolower( $asin . ' ' . $item['title'] . ' ' . $item['badge'] ) ); ?>">
 												<td><code><?php echo esc_html( $asin ); ?></code></td>
 												<td>
 													<strong><?php echo esc_html( $item['title'] ); ?></strong>
