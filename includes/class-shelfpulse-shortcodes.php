@@ -34,6 +34,8 @@ class ShelfPulse_Shortcodes {
 		add_shortcode( 'shelfpulse_compare', array( __CLASS__, 'render_compare' ) );
 		add_shortcode( 'shelfpulse_verdict', array( __CLASS__, 'render_verdict' ) );
 		add_shortcode( 'shelfpulse_bom', array( __CLASS__, 'render_bom' ) );
+		add_shortcode( 'shelfpulse_cta', array( __CLASS__, 'render_cta' ) );
+		add_shortcode( 'shelfpulse_sticky', array( __CLASS__, 'render_sticky' ) );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'register_assets' ) );
 		add_filter( 'the_content', array( __CLASS__, 'auto_tag_content_links' ), 20 );
 	}
@@ -485,5 +487,88 @@ class ShelfPulse_Shortcodes {
 		</aside>
 		<?php
 		return (string) ob_get_clean() . self::maybe_disclosure();
+	}
+
+	/**
+	 * Render `[shelfpulse_cta id="ASIN"]` compact conversion button shortcode inline.
+	 *
+	 * @param array<string, mixed> $atts Shortcode attributes.
+	 * @return string
+	 */
+	public static function render_cta( $atts ) {
+		$atts = shortcode_atts(
+			array(
+				'id'    => '',
+				'store' => '',
+				'label' => '',
+				'price' => '',
+			),
+			$atts,
+			'shelfpulse_cta'
+		);
+		$asin = shelfpulse_sanitize_asin( (string) $atts['id'] );
+		if ( '' === $asin ) {
+			return '';
+		}
+		self::enqueue_assets();
+		$settings = shelfpulse_get_settings();
+		$prod     = self::resolve_product( $asin, $atts );
+		$url      = shelfpulse_build_url( $asin, 'cta', (string) $atts['store'] );
+		$label    = '' !== trim( (string) $atts['label'] ) ? (string) $atts['label'] : ( '' !== $prod['cta'] ? $prod['cta'] : (string) $settings['default_cta'] );
+		$price    = '' !== trim( (string) $prod['price'] ) ? ' (' . $prod['price'] . ')' : '';
+
+		return sprintf(
+			'<a class="sp-cta sp-cta-inline" data-sp-asin="%1$s" data-sp-slot="cta" data-sp-track="1" href="%2$s" target="_blank" rel="sponsored noopener noreferrer">%3$s%4$s</a>',
+			esc_attr( $asin ),
+			esc_url( $url ),
+			esc_html( $label ),
+			esc_html( $price )
+		);
+	}
+
+	/**
+	 * Render `[shelfpulse_sticky id="ASIN"]` sticky product bar pinned cleanly to bottom viewport.
+	 *
+	 * @param array<string, mixed> $atts Shortcode attributes.
+	 * @return string
+	 */
+	public static function render_sticky( $atts ) {
+		$atts = shortcode_atts(
+			array(
+				'id'    => '',
+				'store' => '',
+				'label' => '',
+			),
+			$atts,
+			'shelfpulse_sticky'
+		);
+		$asin = shelfpulse_sanitize_asin( (string) $atts['id'] );
+		if ( '' === $asin ) {
+			return '';
+		}
+		self::enqueue_assets();
+		$settings = shelfpulse_get_settings();
+		$prod     = self::resolve_product( $asin, $atts );
+		$url      = shelfpulse_build_url( $asin, 'sticky', (string) $atts['store'] );
+		$label    = '' !== trim( (string) $atts['label'] ) ? (string) $atts['label'] : ( '' !== $prod['cta'] ? $prod['cta'] : (string) $settings['default_cta'] );
+
+		ob_start();
+		?>
+		<div class="sp-sticky-bar" data-sp-asin="<?php echo esc_attr( $asin ); ?>" data-sp-slot="sticky">
+			<div class="sp-sticky-info">
+				<?php if ( '' !== $prod['badge'] ) : ?>
+					<span class="sp-badge sp-badge-inline"><?php echo esc_html( $prod['badge'] ); ?></span>
+				<?php endif; ?>
+				<strong><?php echo esc_html( $prod['title'] ); ?></strong>
+			</div>
+			<div class="sp-sticky-act">
+				<?php if ( '' !== $prod['price'] ) : ?>
+					<span class="sp-price"><?php echo esc_html( $prod['price'] ); ?></span>
+				<?php endif; ?>
+				<a class="sp-cta sp-cta-sm" href="<?php echo esc_url( $url ); ?>" target="_blank" rel="sponsored noopener noreferrer" data-sp-track="1"><?php echo esc_html( $label ); ?></a>
+			</div>
+		</div>
+		<?php
+		return (string) ob_get_clean();
 	}
 }

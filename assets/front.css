@@ -38,3 +38,9 @@
 .sp-bom-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.92rem; }
 .sp-bom-right { display: flex; align-items: center; gap: 12px; font-weight: 600; }
 .sp-disclosure { font-size: 0.78rem; color: #64748b; margin: 0.5rem 0 1.25rem; font-style: italic; }
+.sp-cta-inline { margin: 0.35rem 0; }
+.sp-sticky-bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 14px; width: min(760px, calc(100vw - 24px)); background: rgba(15, 23, 42, 0.96); color: #ffffff; border: 1px solid rgba(167, 139, 250, 0.38); border-radius: 14px; padding: 10px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; box-shadow: 0 14px 34px rgba(2, 6, 23, 0.45); z-index: 9990; backdrop-filter: blur(12px); }
+.sp-sticky-info { display: flex; align-items: center; gap: 8px; flex: 1 1 200px; min-width: 0; font-size: 0.9rem; }
+.sp-sticky-info strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp-sticky-act { display: flex; align-items: center; gap: 10px; }
+.sp-sticky-bar .sp-price { color: #e9d5ff; font-size: 1rem; }

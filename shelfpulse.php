@@ -3,7 +3,7 @@
  * Plugin Name:       ShelfPulse
  * Plugin URI:        https://eosite.com/open-source/
  * Description:       Open-source AAWP & Lasso alternative: build Amazon affiliate product boxes, comparison tables, buyer verdicts, geo-localized links, ASIN & CDN health audits, and zero-cookie click telemetry with zero PA-API keys required.
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Abdullah Al Shoyeb
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SHELFPULSE_VERSION', '1.1.0' );
+define( 'SHELFPULSE_VERSION', '1.2.0' );
 define( 'SHELFPULSE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SHELFPULSE_URL', plugin_dir_url( __FILE__ ) );
 define( 'SHELFPULSE_BASENAME', plugin_basename( __FILE__ ) );
