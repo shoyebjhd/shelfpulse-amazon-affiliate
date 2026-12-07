@@ -81,21 +81,13 @@ class ShelfPulse_Admin {
 	}
 
 	/**
-	 * Verify AJAX permissions and nonce cleanly.
-	 */
-	private static function guard_ajax() {
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'shelfpulse' ) ), 403 );
-		}
-		check_ajax_referer( 'shelfpulse_nonce', 'nonce' );
-	}
-
-	/**
 	 * AJAX: Save global Amazon tags, geo map, and automation toggles.
 	 */
 	public static function ajax_save_settings() {
-		self::guard_ajax();
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified via guard_ajax().
+		check_ajax_referer( 'shelfpulse_nonce', 'nonce' );
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'shelfpulse' ) ), 403 );
+		}
 		$raw = wp_unslash( $_POST );
 
 		$stores   = shelfpulse_get_storefronts();
@@ -136,8 +128,10 @@ class ShelfPulse_Admin {
 	 * AJAX: Save or update a catalog product by ASIN.
 	 */
 	public static function ajax_save_product() {
-		self::guard_ajax();
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified via guard_ajax().
+		check_ajax_referer( 'shelfpulse_nonce', 'nonce' );
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'shelfpulse' ) ), 403 );
+		}
 		$raw  = wp_unslash( $_POST );
 		$asin = shelfpulse_sanitize_asin( (string) ( $raw['asin'] ?? '' ) );
 		if ( '' === $asin ) {
@@ -181,8 +175,10 @@ class ShelfPulse_Admin {
 	 * AJAX: Delete a product from catalog by ASIN.
 	 */
 	public static function ajax_delete_product() {
-		self::guard_ajax();
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified via guard_ajax().
+		check_ajax_referer( 'shelfpulse_nonce', 'nonce' );
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'shelfpulse' ) ), 403 );
+		}
 		$asin = shelfpulse_sanitize_asin( (string) wp_unslash( $_POST['asin'] ?? '' ) );
 		if ( '' === $asin ) {
 			wp_send_json_error( array( 'message' => __( 'Invalid ASIN.', 'shelfpulse' ) ), 400 );
@@ -197,7 +193,10 @@ class ShelfPulse_Admin {
 	 * AJAX: Seed 3 realistic demo gear products so new users can preview immediately.
 	 */
 	public static function ajax_seed_demo() {
-		self::guard_ajax();
+		check_ajax_referer( 'shelfpulse_nonce', 'nonce' );
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'shelfpulse' ) ), 403 );
+		}
 		$catalog = shelfpulse_get_catalog();
 		$samples = array(
 			'B09V3KXJPB' => array(
@@ -262,8 +261,10 @@ class ShelfPulse_Admin {
 	 * AJAX: Bulk import catalog items from a JSON array payload.
 	 */
 	public static function ajax_import_json() {
-		self::guard_ajax();
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified via guard_ajax().
+		check_ajax_referer( 'shelfpulse_nonce', 'nonce' );
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'shelfpulse' ) ), 403 );
+		}
 		$raw_json = (string) wp_unslash( $_POST['payload'] ?? '' );
 		$decoded  = json_decode( $raw_json, true );
 		if ( ! is_array( $decoded ) ) {
@@ -307,9 +308,11 @@ class ShelfPulse_Admin {
 	 * AJAX: Execute immediate ASIN & affiliate link compliance audit.
 	 */
 	public static function ajax_run_health() {
-		self::guard_ajax();
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified via guard_ajax().
-		$probe  = ! empty( $_POST['probe_images'] );
+		check_ajax_referer( 'shelfpulse_nonce', 'nonce' );
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'shelfpulse' ) ), 403 );
+		}
+		$probe  = ! empty( wp_unslash( $_POST['probe_images'] ?? '' ) );
 		$report = ShelfPulse_Health::run_scan( $probe );
 		wp_send_json_success(
 			array(
@@ -323,8 +326,10 @@ class ShelfPulse_Admin {
 	 * AJAX: Auto-repair bare Amazon links inside a post.
 	 */
 	public static function ajax_repair_post() {
-		self::guard_ajax();
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified via guard_ajax().
+		check_ajax_referer( 'shelfpulse_nonce', 'nonce' );
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'shelfpulse' ) ), 403 );
+		}
 		$post_id = absint( wp_unslash( $_POST['post_id'] ?? 0 ) );
 		if ( $post_id <= 0 ) {
 			wp_send_json_error( array( 'message' => __( 'Invalid post ID.', 'shelfpulse' ) ), 400 );

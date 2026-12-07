@@ -4,7 +4,7 @@ Tags: amazon affiliate, affiliate links, comparison table, product box, monetiza
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,6 +52,9 @@ No. Frontend CSS and beacon JS are less than 5 KB combined and only enqueue on p
 4. Responsive Comparison Table and Quick Picks frontend showcase cards.
 
 == Changelog ==
+
+= 1.2.1 =
+* Standardized direct check_ajax_referer verification and wp_unslash input handling across all Studio AJAX handlers.
 
 = 1.2.0 =
 * Added [shelfpulse_cta id="ASIN"] compact conversion pill button shortcode and [shelfpulse_sticky id="ASIN"] mobile/desktop sticky bottom product deal bar.
