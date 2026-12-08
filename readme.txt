@@ -1,69 +1,112 @@
-=== ShelfPulse ===
+=== EOSITE ShelfGrid – Affiliate Product Cards & Link Cloaker ===
 Contributors: abdullahalshoyeb
-Tags: amazon affiliate, affiliate links, comparison table, product box, monetization
+Tags: affiliate, product box, comparison table, link cloaker, gutenberg block
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 2.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Open-source Amazon affiliate product boxes, comparison tables, geo-tags, ASIN link health scanner & cookieless click telemetry — zero PA-API required.
+Responsive Gutenberg affiliate product cards, comparison tables, pros/cons verdicts, branded /go/ link cloaking & cookieless click analytics.
 
 == Description ==
 
-**ShelfPulse** is a lightweight, zero-bloat open-source **Amazon Affiliate & Comparison Table plugin** designed as a fast alternative to heavy paid suites like AAWP, Lasso, and AmaLinks Pro — without requiring PA-API 5.0 credentials or external tracking SaaS subscriptions.
+**EOSITE ShelfGrid – Affiliate Product Cards & Link Cloaker** empowers content publishers, product reviewers, SaaS comparison blogs, and niche editorial sites to build high-converting affiliate product showcases for **any affiliate network or merchant**—with native **Gutenberg Block Editor** support, branded `/go/{slug}` link cloaking, automatic FTC compliance, and cookieless click analytics.
 
-Built around real-world high-converting publisher workflows, ShelfPulse gives affiliate sites clean conversion blocks, geo-localized Store Tags, automated ASIN health auditing, and cookieless outbound click telemetry.
+Unlike heavy API-locked affiliate suites, ShelfGrid requires **zero third-party API keys**, loads **zero CSS or JS on pages without ShelfGrid blocks/shortcodes**, and works identically with direct affiliate URLs or optional 9-region storefront ASIN routing.
+
+### Ideal Use Cases
+
+* **Buying Guides & Product Reviews:** Insert responsive product cards, multi-item Quick-Picks grids, Editor's Choice comparison tables, and Pros/Cons verdict boxes directly inside the WordPress Block Editor using the native **EOSITE ShelfGrid Product Showcase** block.
+* **Multi-Network Affiliate Publishing:** Manage direct partner URLs across SaaS referral programs, direct merchant networks, and optional geo-localized 10-character storefront ASINs from one centralized catalog.
+* **Clean Branded Redirects & Link Maintenance:** Route every outbound CTA through `/go/{slug}` (or custom `/out/`, `/visit/` prefix) with `HTTP 307`/`302`/`301` and `X-Robots-Tag: noindex, nofollow` so changing a merchant URL updates every article automatically in one place.
+* **GDPR-Friendly Revenue Attribution:** Measure which placement (`box`, `picks`, `compare`, `verdict`, `cloak`) drives the highest outbound click volume with zero cookies, zero IP logging, and zero third-party analytics bloat.
 
 ### Key Capabilities
 
-* **5 High-Converting Responsive Blocks (Shortcodes):**
-  * `[shelfpulse_box id="ASIN"]` — Product showcase card with badge, spec list, price hint, and `rel="sponsored"` CTA button.
-  * `[shelfpulse_picks ids="ASIN1,ASIN2,ASIN3"]` — 3-column Quick-Picks buyer grid.
-  * `[shelfpulse_compare ids="ASIN1,ASIN2,ASIN3"]` — Responsive comparison matrix table with highlighted editor pick row.
-  * `[shelfpulse_verdict id="ASIN"]` — Editorial Pros & Cons buyer verdict box.
-  * `[shelfpulse_bom ids="ASIN1,ASIN2"]` — Compact Bill-of-Materials checklist.
-* **No PA-API Required:** Populate ASINs directly inside the visual ShelfPulse Catalog or inline shortcode attributes — never break when API rate limits throttle.
-* **Geo-Localized Amazon Store Tags (`US/UK/CA/DE/FR/ES/AU/IN/JP`):** Automatically switch outbound `/dp/{ASIN}/` destinations and Associate store tags by visitor browser locale.
-* **Subtag Conversion Attribution (`ascsubtag`):** Appends clean `ascsubtag` parameters identifying the conversion slot (`box`, `picks`, `compare`, `verdict`, `bom`) and source post ID.
-* **Automated ASIN & Link Compliance Scanner:** Scans published posts for bare Amazon links missing `tag=`, missing `rel="sponsored"`, malformed 10-character ASINs, or broken CDN images — with **1-Click Auto-Repair** right in WP-Admin.
-* **Cookieless Aggregate Click Telemetry:** Logs daily ASIN and placement slot click counts to an indexed database table via `navigator.sendBeacon()` with zero IP addresses, zero cookies, and zero PII.
+* **Native Gutenberg Block (`eosite-shelfgrid/product-showcase`) (Enhanced in 2.5.0):** Add responsive Product Boxes, Quick-Picks Grids, Comparison Tables, or Editorial Verdict boxes visually inside the WordPress Block Editor (`block.json` API v3) with InspectorControls for Layout, Product IDs, Editor's Choice highlight, Storefront Region, and Section Heading, rendered dynamically via server-side PHP.
+* **4 Responsive Shortcodes (Conditionally Enqueued):**
+  * `[eosite_sgrd_box id="slug"]` — Feature-rich product card with badge, lazy-loaded image, bullet specs, price/rating, and sponsored CTA button.
+  * `[eosite_sgrd_picks ids="a,b,c"]` — Responsive Quick-Picks multi-column showcase grid.
+  * `[eosite_sgrd_compare ids="a,b,c" highlight="a"]` — Mobile-responsive comparison table with highlighted Editor's Choice row.
+  * `[eosite_sgrd_verdict id="slug"]` — Dual-column Pros & Cons editorial verdict summary.
+* **Branded `/go/{slug}` Link Cloaker:** Configurable URL prefix (`go`, `out`, `visit`), HTTP `307`/`302`/`301` status selection, automatic `X-Robots-Tag: noindex, nofollow` headers, and built-in outbound click tracking.
+* **9-Region Auto Geo Routing & Automatic FTC Disclosure:** Optionally route 10-character ASINs automatically across `US`, `UK`, `CA`, `DE`, `FR`, `ES`, `IT`, `AU`, and `JP` storefronts using visitor `Accept-Language` headers (or pin a specific store per product), automatically append `rel="sponsored noopener noreferrer"`, and print a customizable FTC disclosure once per page.
+* **Zero-Cookie 90-Day Aggregate Click Telemetry:** Captures lightweight `navigator.sendBeacon()` outbound clicks stored strictly as daily aggregate totals (`date`, `product_slug`, `slot`, `count`)—zero cookies, zero IP addresses, zero personal data, and zero custom database tables.
+* **Affiliate Link Compliance & Product Thumbnail Auditor:** Scans published posts for missing `rel="sponsored"` attributes or uncataloged shortcode/block IDs, with optional HTTP `HEAD` verification on product image URLs and WP-CLI automation.
+
+### WP-CLI & REST API Reference
+
+Audit affiliate link compliance or probe catalog thumbnail health from SSH:
+
+`wp eosite-sgrd audit`
+`wp eosite-sgrd audit --probe-images`
+
+Authenticated admin REST routes live under `eosite-sgrd/v1` (`/save-product`, `/delete-product`, `/save-settings`, `/run-audit`) plus public cookieless beacon endpoint `POST /wp-json/eosite-sgrd/v1/hit`.
+
+== External services ==
+
+By default, ShelfGrid runs 100% locally. It makes outbound HTTP requests (`wp_safe_remote_head()`) **only if** an administrator explicitly enables **Also HTTP HEAD probe external product thumbnails** inside **Tools -> ShelfGrid Affiliate -> Link Compliance Audit** (or runs `wp eosite-sgrd audit --probe-images`).
+
+* **What data is sent:** Only a standard HTTP `HEAD` request to each external product thumbnail image URL you saved in your catalog to verify it returns HTTP 200. No personal user data or site data is transmitted.
+* **Service policies:** Governed by the respective CDN or merchant hosting the thumbnail URLs you configured.
+
+== Installation ==
+
+1. Upload the `eosite-shelfgrid-affiliate` folder to `/wp-content/plugins/` or install the ZIP via **Plugins -> Add New -> Upload Plugin**.
+2. Activate and open **Tools -> ShelfGrid Affiliate**.
+3. Create your first products in **Catalog & Product Editor**, configure your `/go/` prefix and FTC disclosure under **Cloaker & Disclosures**, and save permalinks cleanly.
+4. Insert the **EOSITE ShelfGrid Product Showcase** block in the Block Editor (or paste any `[eosite_sgrd_*]` shortcode) into posts and pages.
 
 == Frequently Asked Questions ==
 
-= Do I need Amazon PA-API keys to use ShelfPulse? =
-No. ShelfPulse renders product boxes, Quick Picks grids, comparison tables, and canonical `/dp/{ASIN}/` links directly from your structured catalog or shortcode attributes with zero API downtime.
+= Does ShelfGrid work in the Gutenberg Block Editor? =
+Yes. Search for **EOSITE ShelfGrid Product Showcase** in the Block Inserter to pick your layout (`Product Box`, `Quick-Picks Grid`, `Comparison Table`, or `Pros/Cons Verdict`), enter product slugs, set an optional Editor's Choice highlight, and preview live settings right in the sidebar.
 
-= Does ShelfPulse add rel="sponsored" automatically for SEO compliance? =
-Yes. Every shortcode CTA includes `rel="sponsored noopener noreferrer"`, and the optional content filter automatically repairs bare `amazon.*` links in your existing posts.
+= Does ShelfGrid load CSS or JavaScript on pages without product boxes? =
+No. Both `front.css` and the minimal `sendBeacon` click script enqueue conditionally strictly when a ShelfGrid block or shortcode renders on the page.
 
-= Is ShelfPulse GDPR compliant? =
-Yes. Click telemetry stores only aggregate daily totals (`hit_date`, `asin`, `slot`, `post_id`, `clicks`) with zero IP addresses, cookies, or personal identifiers.
+= Does ShelfGrid require third-party affiliate API keys? =
+No. You can enter any direct affiliate partner URL (from any affiliate network) or optional 10-character ASIN directly in your catalog with zero API credentials required.
 
-= Does it slow down Core Web Vitals (LCP / INP)? =
-No. Frontend CSS and beacon JS are less than 5 KB combined and only enqueue on pages that actually render a ShelfPulse shortcode.
+= How does multi-region geo routing work? =
+When a product uses an ASIN and its per-product store selector is left on **Auto Geo-Route**, ShelfGrid inspects the visitor's `Accept-Language` header to route them cleanly to the matching regional storefront (`UK`, `CA`, `DE`, `FR`, `ES`, `IT`, `AU`, `JP`, or default `US`) using your configured regional affiliate tag.
+
+= Does click tracking store cookies or visitor IP addresses? =
+No. ShelfGrid increments anonymous daily aggregate counters (`date`, `product_slug`, `slot`, `count`) retained for 90 days—requiring zero cookie consent banners for click measurement.
+
+= Are cloaked `/go/` links safe for SEO and Google guidelines? =
+Yes. Every cloaked `/go/{slug}` response emits `X-Robots-Tag: noindex, nofollow`, and all rendered CTA buttons include `rel="sponsored noopener noreferrer"` automatically.
+
+= Can I change my cloaked link prefix from `/go/` to `/out/` or `/visit/`? =
+Yes. Update **Cloaked Link Prefix** under **Cloaker & Disclosures** and save; ShelfGrid automatically flushes rewrite rules cleanly.
+
+= What happens to my catalog or redirects if I update a merchant URL? =
+Updating a product's affiliate URL inside **Tools -> ShelfGrid Affiliate** immediately updates every product card, comparison table, Gutenberg block, and `/go/{slug}` link sitewide without editing individual blog posts.
 
 == Screenshots ==
 
-1. ShelfPulse Affiliate Studio hero dashboard with Link Compliance ring and 30-day telemetry KPIs.
-2. Product Catalog editor and live 1-click Shortcode Builder.
-3. ASIN Health Compliance Scanner with 1-Click Auto-Repair Tag actions.
-4. Responsive Comparison Table and Quick Picks frontend showcase cards.
+1. EOSITE ShelfGrid Studio showing Catalog KPIs, Product Editor, and reusable Cloaked Links & Shortcodes.
+2. Zero-Cookie 30-Day Outbound Click Telemetry broken down by product and placement slot.
+3. Affiliate Link Compliance & Product Thumbnail Health Audit panel.
+4. Branded Link Cloaker prefix, multi-region storefront defaults, and automatic FTC disclosure settings.
 
 == Changelog ==
 
+= 2.5.0 =
+* Added native **Gutenberg Block (`eosite-shelfgrid/product-showcase`)** using `block.json` API v3 (`blocks/shelfgrid/block.json` + `blocks/shelfgrid/index.js`) with dynamic server-side PHP rendering across all 4 layouts (`box`, `picks`, `compare`, `verdict`).
+* Fixed product normalization so leaving a product's regional storefront blank preserves dynamic `Accept-Language` auto geo-routing cleanly.
+* Expanded WordPress.org SEO documentation, Gutenberg setup instructions, and FAQs; verified full WordPress 7.1 + PHP 8.3 Plugin Check compliance.
+
+= 2.4.0 =
+* Re-architected as modular **EOSITE ShelfGrid – Affiliate Product Cards & Link Cloaker** (`eosite-shelfgrid-affiliate`) with unified `eosite_sgrd_` prefixing and REST API (`eosite-sgrd/v1`).
+* Added universal custom merchant URL support alongside optional 9-region ASIN routing, branded `/go/{slug}` link cloaker with `X-Robots-Tag: noindex, nofollow`, cookieless 90-day daily aggregate click storage, and `wp_safe_remote_head()` image audits.
+
 = 1.2.1 =
-* Standardized direct check_ajax_referer verification and wp_unslash input handling across all Studio AJAX handlers.
+* Initial product boxes, comparison tables, buyer verdicts, and link health scanner.
 
-= 1.2.0 =
-* Added [shelfpulse_cta id="ASIN"] compact conversion pill button shortcode and [shelfpulse_sticky id="ASIN"] mobile/desktop sticky bottom product deal bar.
-* Added premium studio card lift styling and responsive comparison highlights.
+== Upgrade Notice ==
 
-= 1.1.0 =
-* Added Bulk JSON Catalog Importer so editors can import curated Amazon ASIN arrays in one click.
-* Added live catalog search/filter bar for instant ASIN and badge lookup.
-* Improved WP-Admin mobile and tablet responsiveness (`<= 782px`) with single-column studio grid stacking.
-
-= 1.0.0 =
-* Initial open-source release featuring Catalog Manager, 5 shortcodes, Geo Storefront routing, ASIN & image CDN Health Scanner, 1-click tag repair, and cookieless click telemetry charts.
+= 2.5.0 =
+Adds the native Gutenberg Product Showcase Block (`eosite-shelfgrid/product-showcase`), fixes auto geo-routing defaults, and verifies full WordPress 7.1 compatibility.
