@@ -2,323 +2,387 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: EOSITE ShelfGrid – Affiliate Product Cards & Link Cloaker 2.5.0\n"
+"Project-Id-Version: EOSITE ShelfGrid – Affiliate Product Cards & Link Cloaker 2.6.0\n"
 "Report-Msgid-Bugs-To: https://eosite.com/open-source/\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: eosite-shelfgrid-affiliate\n"
 
-#: includes/class-eosite-sgrd-admin.php:31
+#: includes/class-eosite-sgrd-admin.php:32
+msgid "Insufficient permissions to export catalog."
+msgstr ""
+
+#: includes/class-eosite-sgrd-admin.php:53
 msgid "EOSITE ShelfGrid"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:32
+#: includes/class-eosite-sgrd-admin.php:54
 msgid "ShelfGrid Affiliate"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:47
+#: includes/class-eosite-sgrd-admin.php:69
 msgid "Affiliate Studio"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:70
+#: includes/class-eosite-sgrd-admin.php:92
 msgid "Settings saved cleanly."
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:71
+#: includes/class-eosite-sgrd-admin.php:93
 msgid "Affiliate product saved to catalog."
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:72
+#: includes/class-eosite-sgrd-admin.php:94
 msgid "Product removed from catalog."
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:73
+#: includes/class-eosite-sgrd-admin.php:95
 msgid "Scanning posts and catalog links..."
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:74
+#: includes/class-eosite-sgrd-admin.php:96
 msgid "Link compliance audit finished."
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:75
+#: includes/class-eosite-sgrd-admin.php:97
+msgid "Catalog JSON exported."
+msgstr ""
+
+#: includes/class-eosite-sgrd-admin.php:98
+msgid "CSV catalog imported."
+msgstr ""
+
+#: includes/class-eosite-sgrd-admin.php:99
+msgid "Select a CSV file or paste CSV rows first."
+msgstr ""
+
+#: includes/class-eosite-sgrd-admin.php:100
 msgid "Shortcode copied to clipboard."
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:76
+#: includes/class-eosite-sgrd-admin.php:101
 msgid "Request failed. Check required fields and retry."
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:101
+#: includes/class-eosite-sgrd-admin.php:128
 msgid "EOSITE AFFILIATE PUBLISHING STUDIO"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:104
+#: includes/class-eosite-sgrd-admin.php:131
 msgid "EOSITE ShelfGrid – Affiliate Product Cards & Link Cloaker"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:105
+#: includes/class-eosite-sgrd-admin.php:132
 msgid "Create high-converting product cards, comparison tables, pros/cons buyer verdicts, branded /go/ cloaked redirects, and zero-cookie click analytics for any merchant or ASIN."
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:108
+#: includes/class-eosite-sgrd-admin.php:135
 msgid "Run Link Compliance Audit"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:116
+#: includes/class-eosite-sgrd-admin.php:143
 msgid "Add Products to Your Catalog"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:117
+#: includes/class-eosite-sgrd-admin.php:144
 msgid "Supports custom affiliate URLs or 10-char geo-routed ASINs."
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:123
+#: includes/class-eosite-sgrd-admin.php:150
 msgid "Enable Branded /go/ Link Cloaker"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:124
+#: includes/class-eosite-sgrd-admin.php:151
 msgid "Redirects cleanly with noindex headers and zero cookies."
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:130
+#: includes/class-eosite-sgrd-admin.php:157
 msgid "Embed Shortcodes & Track Clicks"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:131
+#: includes/class-eosite-sgrd-admin.php:158
 msgid "Automatic FTC disclosure and rel=\"sponsored\" compliance."
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:138
+#: includes/class-eosite-sgrd-admin.php:165
 msgid "Catalog Products"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:140
+#: includes/class-eosite-sgrd-admin.php:167
 msgid "Reusable across boxes & tables"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:143
+#: includes/class-eosite-sgrd-admin.php:170
 msgid "30-Day Outbound Clicks"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:145
+#: includes/class-eosite-sgrd-admin.php:172
 msgid "Cookieless & GDPR-clean aggregates"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:148
+#: includes/class-eosite-sgrd-admin.php:175
 msgid "Link Cloaker Base"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:153
+#: includes/class-eosite-sgrd-admin.php:180
 msgid "Compliance Issues"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:155
+#: includes/class-eosite-sgrd-admin.php:182
 msgid "Run link audit"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:160
+#: includes/class-eosite-sgrd-admin.php:187
 msgid "Product Catalog & Cloaked Links"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:161
+#: includes/class-eosite-sgrd-admin.php:188
 msgid "Click Telemetry"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:162
+#: includes/class-eosite-sgrd-admin.php:189
 msgid "Link Compliance Audit"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:163
+#: includes/class-eosite-sgrd-admin.php:190
 msgid "Cloaker, Geo & FTC Settings"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:170
+#: includes/class-eosite-sgrd-admin.php:197
 msgid "Add or Update Affiliate Product"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:173
+#: includes/class-eosite-sgrd-admin.php:200
 msgid "Cloaked Slug (e.g. cloud-host-pro)"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:174
+#: includes/class-eosite-sgrd-admin.php:201
 msgid "Product Title"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:175
+#: includes/class-eosite-sgrd-admin.php:202
 msgid "Direct Affiliate URL (any network: Impact, CJ, PartnerStack, SaaS)"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:176
+#: includes/class-eosite-sgrd-admin.php:203
 msgid "OR 10-Char ASIN (for automatic multi-region storefront routing)"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:178
+#: includes/class-eosite-sgrd-admin.php:205
 msgid "Badge"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:179 includes/class-eosite-sgrd-shortcodes.php:296
+#: includes/class-eosite-sgrd-admin.php:206 includes/class-eosite-sgrd-shortcodes.php:296
 msgid "Price / Rating"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:181
+#: includes/class-eosite-sgrd-admin.php:208
 msgid "Thumbnail Image URL"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:182
+#: includes/class-eosite-sgrd-admin.php:209
 msgid "Key Specs (one per line)"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:184
+#: includes/class-eosite-sgrd-admin.php:211
 msgid "Pros (one per line)"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:185
+#: includes/class-eosite-sgrd-admin.php:212
 msgid "Cons (one per line)"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:187
+#: includes/class-eosite-sgrd-admin.php:214
 msgid "Save Product to Catalog"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:193
+#: includes/class-eosite-sgrd-admin.php:220
 msgid "Saved Products & Shortcodes"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:199
+#: includes/class-eosite-sgrd-admin.php:222
+msgid "Export CSV"
+msgstr ""
+
+#: includes/class-eosite-sgrd-admin.php:223
+msgid "Export JSON"
+msgstr ""
+
+#: includes/class-eosite-sgrd-admin.php:230
 msgid "Product / Cloaked Link"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:200
+#: includes/class-eosite-sgrd-admin.php:231
 msgid "Shortcode"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:201 includes/class-eosite-sgrd-shortcodes.php:297
+#: includes/class-eosite-sgrd-admin.php:232 includes/class-eosite-sgrd-shortcodes.php:297
 msgid "Action"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:206
+#: includes/class-eosite-sgrd-admin.php:237
 msgid "No catalog products saved yet."
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:217
+#: includes/class-eosite-sgrd-admin.php:248
 msgid "Copy"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:218
+#: includes/class-eosite-sgrd-admin.php:249
 msgid "Delete"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:233
+#: includes/class-eosite-sgrd-admin.php:262 includes/class-eosite-sgrd-admin.php:317 includes/class-eosite-sgrd-admin.php:367 includes/class-eosite-sgrd-admin.php:433
+msgid "Bulk CSV Catalog Import"
+msgstr ""
+
+#: includes/class-eosite-sgrd-admin.php:266 includes/class-eosite-sgrd-admin.php:321 includes/class-eosite-sgrd-admin.php:371 includes/class-eosite-sgrd-admin.php:437
+msgid "Upload .csv File or Paste CSV Content (header: slug,title,merchant_url,asin,badge,store,image,price,rating,cta,specs,pros,cons,category)"
+msgstr ""
+
+#: includes/class-eosite-sgrd-admin.php:272 includes/class-eosite-sgrd-admin.php:327 includes/class-eosite-sgrd-admin.php:377 includes/class-eosite-sgrd-admin.php:443
+msgid "Replace existing catalog instead of merging by slug"
+msgstr ""
+
+#: includes/class-eosite-sgrd-admin.php:275 includes/class-eosite-sgrd-admin.php:330 includes/class-eosite-sgrd-admin.php:380 includes/class-eosite-sgrd-admin.php:446
+msgid "Import CSV Catalog"
+msgstr ""
+
+#: includes/class-eosite-sgrd-admin.php:284
 msgid "Top Performing Products (30 Days)"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:235
+#: includes/class-eosite-sgrd-admin.php:286
 msgid "Product Slug"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:235 includes/class-eosite-sgrd-admin.php:250
+#: includes/class-eosite-sgrd-admin.php:286 includes/class-eosite-sgrd-admin.php:301
 msgid "Clicks"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:238
+#: includes/class-eosite-sgrd-admin.php:289
 msgid "No outbound clicks recorded in the last 30 days."
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:248
+#: includes/class-eosite-sgrd-admin.php:299
 msgid "Clicks by Placement Slot"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:250
+#: includes/class-eosite-sgrd-admin.php:301
 msgid "Slot"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:253
+#: includes/class-eosite-sgrd-admin.php:304
 msgid "No slot attribution data yet."
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:268
+#: includes/class-eosite-sgrd-admin.php:339
 msgid "Affiliate Compliance & Image Health Report"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:271
+#: includes/class-eosite-sgrd-admin.php:342
 msgid "Also HTTP HEAD probe external product thumbnails"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:276
+#: includes/class-eosite-sgrd-admin.php:347
 msgid "Severity"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:276
+#: includes/class-eosite-sgrd-admin.php:347
 msgid "Target"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:276
+#: includes/class-eosite-sgrd-admin.php:347
 msgid "Detail"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:279
+#: includes/class-eosite-sgrd-admin.php:350
 msgid "Clean — no affiliate compliance or broken image issues found."
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:297
+#: includes/class-eosite-sgrd-admin.php:388
 msgid "Link Cloaker, Storefront Routing & FTC Disclosure"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:299
+#: includes/class-eosite-sgrd-admin.php:390
 msgid "Enable Branded Link Cloaker Redirects"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:301
+#: includes/class-eosite-sgrd-admin.php:392
 msgid "Cloak URL Prefix (e.g. go, out, visit)"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:302
+#: includes/class-eosite-sgrd-admin.php:393
 msgid "HTTP Redirect Code"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:311
+#: includes/class-eosite-sgrd-admin.php:402
 msgid "Default Storefront Tag (optional)"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:312
+#: includes/class-eosite-sgrd-admin.php:403
 msgid "Default Region"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:320
+#: includes/class-eosite-sgrd-admin.php:411
 msgid "Default CTA Button Label"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:321
+#: includes/class-eosite-sgrd-admin.php:412
 msgid "Display Automatic FTC Affiliate Disclosure Below First Card"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:322
+#: includes/class-eosite-sgrd-admin.php:413
 msgid "FTC Disclosure Copy"
 msgstr ""
 
-#: includes/class-eosite-sgrd-admin.php:323
+#: includes/class-eosite-sgrd-admin.php:414
+msgid "Enable Weekly WP-Cron Broken Link & 404 Thumbnail Email Digest"
+msgstr ""
+
+#: includes/class-eosite-sgrd-admin.php:418
+msgid "Weekly Audit Digest Email (defaults to WordPress admin email if blank)"
+msgstr ""
+
+#: includes/class-eosite-sgrd-admin.php:421
+msgid "Next run: %s UTC"
+msgstr ""
+
+#: includes/class-eosite-sgrd-admin.php:427
 msgid "Save ShelfGrid Settings"
 msgstr ""
 
-#: includes/class-eosite-sgrd-catalog.php:466
+#: includes/class-eosite-sgrd-catalog.php:499
+msgid "CSV must include a header row and at least one product row."
+msgstr ""
+
+#: includes/class-eosite-sgrd-catalog.php:542
+msgid "Imported %1$d product(s) (%2$d skipped)."
+msgstr ""
+
+#: includes/class-eosite-sgrd-catalog.php:706
 msgid "Affiliate link lacks rel=\"sponsored\" disclosure attribute."
 msgstr ""
 
-#: includes/class-eosite-sgrd-catalog.php:483
+#: includes/class-eosite-sgrd-catalog.php:723
 msgid "Shortcode references a product slug/ASIN not found in ShelfGrid Catalog."
 msgstr ""
 
-#: includes/class-eosite-sgrd-catalog.php:499
+#: includes/class-eosite-sgrd-catalog.php:739
 msgid "Catalog item has no product thumbnail URL set."
 msgstr ""
 
-#: includes/class-eosite-sgrd-catalog.php:517
+#: includes/class-eosite-sgrd-catalog.php:757
 msgid "Catalog product image returned HTTP %d."
 msgstr ""
 
-#: includes/class-eosite-sgrd-rest.php:135
+#: includes/class-eosite-sgrd-rest.php:157
 msgid "Provide a valid slug plus either a custom merchant URL or 10-character ASIN."
+msgstr ""
+
+#: includes/class-eosite-sgrd-rest.php:227
+msgid "Provide CSV catalog text to import."
 msgstr ""
 
 #: includes/class-eosite-sgrd-shortcodes.php:204

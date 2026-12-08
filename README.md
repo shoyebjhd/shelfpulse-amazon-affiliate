@@ -3,20 +3,21 @@
 ![WordPress 6.2–7.1](https://img.shields.io/badge/WordPress-6.2%E2%80%937.1-21759b?style=flat-square)
 ![PHP 7.4–8.3](https://img.shields.io/badge/PHP-7.4%E2%80%938.3-777bb4?style=flat-square)
 ![License GPLv2+](https://img.shields.io/badge/License-GPLv2%2B-10b981?style=flat-square)
-![Release v2.5.0](https://img.shields.io/badge/Release-v2.5.0-6366f1?style=flat-square)
+![Release v2.6.0](https://img.shields.io/badge/Release-v2.6.0-6366f1?style=flat-square)
 
-Responsive Gutenberg affiliate product cards, comparison tables, pros/cons verdicts, branded /go/ link cloaking & cookieless click analytics.
+Gutenberg affiliate showcase cards, tables & verdicts with branded /go/ cloaking, bulk CSV/JSON catalog import/export & weekly broken link digest.
 
-- **Direct WordPress Install ZIP (v2.5.0):** [eosite-shelfgrid-affiliate.zip](https://github.com/shoyebjhd/shelfpulse-amazon-affiliate/releases/latest/download/eosite-shelfgrid-affiliate.zip)
+- **Direct WordPress Install ZIP (v2.6.0):** [eosite-shelfgrid-affiliate.zip](https://github.com/shoyebjhd/shelfpulse-amazon-affiliate/releases/latest/download/eosite-shelfgrid-affiliate.zip)
+- **Try Live in Browser (WordPress Playground):** [Launch Interactive Demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/shoyebjhd/shelfpulse-amazon-affiliate/main/.wordpress-org/blueprints/blueprint.json)
 - **EOSITE Open-Source Hub & Companion Tools:** [https://eosite.com/open-source/#eosite-shelfgrid-affiliate](https://eosite.com/open-source/#eosite-shelfgrid-affiliate)
 - **Plugin Slug / Text Domain:** `eosite-shelfgrid-affiliate`
 - **Author:** [Abdullah Al Shoyeb](https://eosite.com/about/) (`@abdullahalshoyeb` / `@shoyebjhd`)
 
-## Highlights in v2.5.0
+## Highlights in v2.6.0
 
-- New in v2.5.0: Native **Gutenberg Product Showcase Block** (`eosite-shelfgrid/product-showcase`, `block.json` API v3) with dynamic server-side rendering across all 4 layouts (`box`, `picks`, `compare`, `verdict`)
-- Fixed product normalization so unset regional storefronts preserve automatic `Accept-Language` 9-region geo-routing
-- Branded `/go/{slug}` link cloaker with `X-Robots-Tag: noindex, nofollow`, automatic `rel="sponsored"` + FTC disclosures, and zero-cookie click telemetry
+- New in v2.6.0: **In-Memory Bulk CSV & JSON Catalog Import/Export** (`admin_post` + REST `str_getcsv`, zero `fopen()`) and **Scheduled Weekly Broken Affiliate Link Digest**
+- Native Gutenberg Product Showcase Block (`eosite-shelfgrid/product-showcase`, `block.json` API v3) across `box`, `picks`, `compare`, and `verdict` layouts
+- Branded `/go/{slug}` link cloaker with `X-Robots-Tag: noindex`, automatic `rel="sponsored"` + FTC disclosures, 9-region ASIN geo-routing & cookieless clicks
 - WordPress 7.1 + PHP 8.3 verified: 0 PCP errors, 0 warnings
 
 ## Quick Installation

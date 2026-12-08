@@ -4,7 +4,7 @@ Tags: affiliate, product box, comparison table, link cloaker, gutenberg block
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.5.0
+Stable tag: 2.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,7 +25,9 @@ Unlike heavy API-locked affiliate suites, ShelfGrid requires **zero third-party 
 
 ### Key Capabilities
 
-* **Native Gutenberg Block (`eosite-shelfgrid/product-showcase`) (Enhanced in 2.5.0):** Add responsive Product Boxes, Quick-Picks Grids, Comparison Tables, or Editorial Verdict boxes visually inside the WordPress Block Editor (`block.json` API v3) with InspectorControls for Layout, Product IDs, Editor's Choice highlight, Storefront Region, and Section Heading, rendered dynamically via server-side PHP.
+* **CSV & JSON Catalog Bulk Import/Export (New in 2.6.0):** Export your entire affiliate product catalog as formula-injection-safe RFC 4180 CSV (`admin_post_eosite_sgrd_export_csv`) or JSON (`GET /eosite-sgrd/v1/export-catalog`), and bulk-import or merge products from CSV (`POST /eosite-sgrd/v1/import-csv`).
+* **Scheduled Weekly Broken Affiliate Link & 404 Thumbnail Digest (New in 2.6.0):** Optionally enable a weekly WP-Cron audit (`eosite_sgrd_weekly_audit`) that emails a concise summary whenever posts lack `rel="sponsored"` attributes or catalog thumbnails return HTTP 404/errors.
+* **Native Gutenberg Block (`eosite-shelfgrid/product-showcase`):** Add responsive Product Boxes, Quick-Picks Grids, Comparison Tables, or Editorial Verdict boxes visually inside the WordPress Block Editor (`block.json` API v3) with InspectorControls for Layout, Product IDs, Editor's Choice highlight, Storefront Region, and Section Heading, rendered dynamically via server-side PHP.
 * **4 Responsive Shortcodes (Conditionally Enqueued):**
   * `[eosite_sgrd_box id="slug"]` — Feature-rich product card with badge, lazy-loaded image, bullet specs, price/rating, and sponsored CTA button.
   * `[eosite_sgrd_picks ids="a,b,c"]` — Responsive Quick-Picks multi-column showcase grid.
@@ -43,7 +45,7 @@ Audit affiliate link compliance or probe catalog thumbnail health from SSH:
 `wp eosite-sgrd audit`
 `wp eosite-sgrd audit --probe-images`
 
-Authenticated admin REST routes live under `eosite-sgrd/v1` (`/save-product`, `/delete-product`, `/save-settings`, `/run-audit`) plus public cookieless beacon endpoint `POST /wp-json/eosite-sgrd/v1/hit`.
+Authenticated admin REST routes live under `eosite-sgrd/v1` (`/settings`, `/product`, `/product-delete`, `/audit`, `/export-catalog`, `/import-csv`) plus public cookieless beacon endpoint `POST /wp-json/eosite-sgrd/v1/hit`.
 
 == External services ==
 
@@ -94,6 +96,11 @@ Updating a product's affiliate URL inside **Tools -> ShelfGrid Affiliate** immed
 
 == Changelog ==
 
+= 2.6.0 =
+* Added pure in-memory RFC 4180 CSV & JSON catalog export (`admin_post_eosite_sgrd_export_csv` and `GET /eosite-sgrd/v1/export-catalog`) with spreadsheet formula-injection neutralization.
+* Added bulk CSV catalog import (`POST /eosite-sgrd/v1/import-csv`) using `str_getcsv()` in-memory, plus Studio UI upload/paste workflow.
+* Added optional weekly WP-Cron broken affiliate link (`rel="sponsored"`) & 404 thumbnail audit digest (`eosite_sgrd_weekly_audit`).
+
 = 2.5.0 =
 * Added native **Gutenberg Block (`eosite-shelfgrid/product-showcase`)** using `block.json` API v3 (`blocks/shelfgrid/block.json` + `blocks/shelfgrid/index.js`) with dynamic server-side PHP rendering across all 4 layouts (`box`, `picks`, `compare`, `verdict`).
 * Fixed product normalization so leaving a product's regional storefront blank preserves dynamic `Accept-Language` auto geo-routing cleanly.
@@ -107,6 +114,9 @@ Updating a product's affiliate URL inside **Tools -> ShelfGrid Affiliate** immed
 * Initial product boxes, comparison tables, buyer verdicts, and link health scanner.
 
 == Upgrade Notice ==
+
+= 2.6.0 =
+Adds CSV/JSON catalog bulk import & export plus optional weekly WP-Cron broken affiliate link and 404 thumbnail email digest.
 
 = 2.5.0 =
 Adds the native Gutenberg Product Showcase Block (`eosite-shelfgrid/product-showcase`), fixes auto geo-routing defaults, and verifies full WordPress 7.1 compatibility.

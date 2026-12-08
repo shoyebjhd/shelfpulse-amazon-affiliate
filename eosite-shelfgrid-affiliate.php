@@ -3,7 +3,7 @@
  * Plugin Name:       EOSITE ShelfGrid – Affiliate Product Cards & Link Cloaker
  * Plugin URI:        https://eosite.com/open-source/
  * Description:       Lightweight affiliate showcase suite with responsive product boxes, comparison tables, pros/cons buyer verdicts, branded /go/ link cloaking, multi-region storefront routing, link compliance auditing, and cookieless click analytics.
- * Version:           2.5.0
+ * Version:           2.6.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Abdullah Al Shoyeb
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EOSITE_SGRD_VERSION', '2.5.0' );
+define( 'EOSITE_SGRD_VERSION', '2.6.0' );
 define( 'EOSITE_SGRD_PATH', plugin_dir_path( __FILE__ ) );
 define( 'EOSITE_SGRD_URL', plugin_dir_url( __FILE__ ) );
 define( 'EOSITE_SGRD_BASENAME', plugin_basename( __FILE__ ) );
@@ -49,8 +49,17 @@ function eosite_sgrd_activate() {
 	if ( false === get_option( EOSITE_SGRD_OPT_CFG, false ) ) {
 		add_option( EOSITE_SGRD_OPT_CFG, Eosite_Sgrd_Catalog::get_default_settings(), '', false );
 	}
+	Eosite_Sgrd_Catalog::sync_cron_schedule( Eosite_Sgrd_Catalog::get_settings() );
 }
 register_activation_hook( __FILE__, 'eosite_sgrd_activate' );
+
+/**
+ * Deactivation hook: unschedule weekly compliance digest cleanly.
+ */
+function eosite_sgrd_deactivate() {
+	wp_clear_scheduled_hook( 'eosite_sgrd_weekly_audit' );
+}
+register_deactivation_hook( __FILE__, 'eosite_sgrd_deactivate' );
 
 /**
  * Boot ShelfGrid modules.

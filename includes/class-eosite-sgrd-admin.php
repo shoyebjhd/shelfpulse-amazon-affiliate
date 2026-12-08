@@ -20,7 +20,29 @@ class Eosite_Sgrd_Admin {
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'register_menu' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ) );
+		add_action( 'admin_post_eosite_sgrd_export_csv', array( __CLASS__, 'handle_export_csv' ) );
 		add_filter( 'plugin_action_links_' . EOSITE_SGRD_BASENAME, array( __CLASS__, 'action_links' ) );
+	}
+
+	/**
+	 * Stream pure in-memory RFC 4180 CSV download of the product catalog.
+	 */
+	public static function handle_export_csv() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Insufficient permissions to export catalog.', 'eosite-shelfgrid-affiliate' ), 403 );
+		}
+		check_admin_referer( 'eosite_sgrd_export_csv' );
+
+		$csv      = Eosite_Sgrd_Catalog::build_catalog_csv();
+		$filename = 'shelfgrid-catalog-' . gmdate( 'Y-m-d' ) . '.csv';
+
+		nocache_headers();
+		header( 'Content-Type: text/csv; charset=utf-8' );
+		header( 'Content-Disposition: attachment; filename="' . $filename . '"' );
+		header( 'Cache-Control: no-store, private' );
+
+		echo $csv; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- RFC 4180 CSV download payload with formula-injection neutralization.
+		exit;
 	}
 
 	/**
@@ -72,6 +94,9 @@ class Eosite_Sgrd_Admin {
 					'prodDeleted' => __( 'Product removed from catalog.', 'eosite-shelfgrid-affiliate' ),
 					'auditing'    => __( 'Scanning posts and catalog links...', 'eosite-shelfgrid-affiliate' ),
 					'auditDone'   => __( 'Link compliance audit finished.', 'eosite-shelfgrid-affiliate' ),
+					'exported'    => __( 'Catalog JSON exported.', 'eosite-shelfgrid-affiliate' ),
+					'imported'    => __( 'CSV catalog imported.', 'eosite-shelfgrid-affiliate' ),
+					'emptyCsv'    => __( 'Select a CSV file or paste CSV rows first.', 'eosite-shelfgrid-affiliate' ),
 					'copied'      => __( 'Shortcode copied to clipboard.', 'eosite-shelfgrid-affiliate' ),
 					'error'       => __( 'Request failed. Check required fields and retry.', 'eosite-shelfgrid-affiliate' ),
 				),
@@ -86,12 +111,14 @@ class Eosite_Sgrd_Admin {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
-		$cfg     = Eosite_Sgrd_Catalog::get_settings();
-		$catalog = Eosite_Sgrd_Catalog::get_catalog();
-		$clicks  = Eosite_Sgrd_Catalog::get_click_summary();
-		$health  = get_option( EOSITE_SGRD_OPT_HEALTH, array() );
-		$stores  = Eosite_Sgrd_Catalog::get_storefronts();
-		$issues  = ( is_array( $health ) && ! empty( $health['issues'] ) ) ? $health['issues'] : array();
+		$cfg       = Eosite_Sgrd_Catalog::get_settings();
+		$catalog   = Eosite_Sgrd_Catalog::get_catalog();
+		$clicks    = Eosite_Sgrd_Catalog::get_click_summary();
+		$health    = get_option( EOSITE_SGRD_OPT_HEALTH, array() );
+		$stores    = Eosite_Sgrd_Catalog::get_storefronts();
+		$issues    = ( is_array( $health ) && ! empty( $health['issues'] ) ) ? $health['issues'] : array();
+		$csv_url   = wp_nonce_url( admin_url( 'admin-post.php?action=eosite_sgrd_export_csv' ), 'eosite_sgrd_export_csv' );
+		$next_cron = wp_next_scheduled( 'eosite_sgrd_weekly_audit' );
 		?>
 		<div class="wrap eosite-sgrd-studio">
 			<div class="eosite-sgrd-hero">
@@ -191,6 +218,10 @@ class Eosite_Sgrd_Admin {
 					<div class="eosite-sgrd-panel">
 						<div class="eosite-sgrd-panel-head">
 							<h2><?php esc_html_e( 'Saved Products & Shortcodes', 'eosite-shelfgrid-affiliate' ); ?></h2>
+							<div class="eosite-sgrd-row-actions">
+								<a class="eosite-sgrd-btn-sm" href="<?php echo esc_url( $csv_url ); ?>"><?php esc_html_e( 'Export CSV', 'eosite-shelfgrid-affiliate' ); ?></a>
+								<button type="button" class="eosite-sgrd-btn-sm" id="eosite-sgrd-export-json-btn"><?php esc_html_e( 'Export JSON', 'eosite-shelfgrid-affiliate' ); ?></button>
+							</div>
 						</div>
 						<div class="eosite-sgrd-table-wrap">
 							<table class="eosite-sgrd-table">
@@ -222,6 +253,26 @@ class Eosite_Sgrd_Admin {
 									<?php endif; ?>
 								</tbody>
 							</table>
+						</div>
+					</div>
+				</div>
+
+				<div class="eosite-sgrd-panel eosite-sgrd-panel-top">
+					<div class="eosite-sgrd-panel-head">
+						<h2><?php esc_html_e( 'Bulk CSV Catalog Import', 'eosite-shelfgrid-affiliate' ); ?></h2>
+					</div>
+					<div class="eosite-sgrd-form">
+						<label>
+							<span><?php esc_html_e( 'Upload .csv File or Paste CSV Content (header: slug,title,merchant_url,asin,badge,store,image,price,rating,cta,specs,pros,cons,category)', 'eosite-shelfgrid-affiliate' ); ?></span>
+							<input type="file" id="eosite-sgrd-import-csv-file" accept=".csv,text/csv">
+						</label>
+						<textarea rows="4" id="eosite-sgrd-import-csv-text" placeholder="slug,title,merchant_url,asin,badge,price&#10;cloud-host,Cloud Host Pro,https://partner.example.com/host,,Top Pick,$12/mo"></textarea>
+						<label class="eosite-sgrd-inline-check">
+							<input type="checkbox" id="eosite-sgrd-import-replace">
+							<span><?php esc_html_e( 'Replace existing catalog instead of merging by slug', 'eosite-shelfgrid-affiliate' ); ?></span>
+						</label>
+						<div>
+							<button type="button" class="eosite-sgrd-btn eosite-sgrd-btn-primary" id="eosite-sgrd-import-csv-btn"><?php esc_html_e( 'Import CSV Catalog', 'eosite-shelfgrid-affiliate' ); ?></button>
 						</div>
 					</div>
 				</div>
@@ -260,6 +311,26 @@ class Eosite_Sgrd_Admin {
 						</table>
 					</div>
 				</div>
+
+				<div class="eosite-sgrd-panel eosite-sgrd-panel-top">
+					<div class="eosite-sgrd-panel-head">
+						<h2><?php esc_html_e( 'Bulk CSV Catalog Import', 'eosite-shelfgrid-affiliate' ); ?></h2>
+					</div>
+					<div class="eosite-sgrd-form">
+						<label>
+							<span><?php esc_html_e( 'Upload .csv File or Paste CSV Content (header: slug,title,merchant_url,asin,badge,store,image,price,rating,cta,specs,pros,cons,category)', 'eosite-shelfgrid-affiliate' ); ?></span>
+							<input type="file" id="eosite-sgrd-import-csv-file" accept=".csv,text/csv">
+						</label>
+						<textarea rows="4" id="eosite-sgrd-import-csv-text" placeholder="slug,title,merchant_url,asin,badge,price&#10;cloud-host,Cloud Host Pro,https://partner.example.com/host,,Top Pick,$12/mo"></textarea>
+						<label class="eosite-sgrd-inline-check">
+							<input type="checkbox" id="eosite-sgrd-import-replace">
+							<span><?php esc_html_e( 'Replace existing catalog instead of merging by slug', 'eosite-shelfgrid-affiliate' ); ?></span>
+						</label>
+						<div>
+							<button type="button" class="eosite-sgrd-btn eosite-sgrd-btn-primary" id="eosite-sgrd-import-csv-btn"><?php esc_html_e( 'Import CSV Catalog', 'eosite-shelfgrid-affiliate' ); ?></button>
+						</div>
+					</div>
+				</div>
 			</section>
 
 			<section class="eosite-sgrd-tab-pane" data-pane="health">
@@ -288,6 +359,26 @@ class Eosite_Sgrd_Admin {
 								<?php endif; ?>
 							</tbody>
 						</table>
+					</div>
+				</div>
+
+				<div class="eosite-sgrd-panel eosite-sgrd-panel-top">
+					<div class="eosite-sgrd-panel-head">
+						<h2><?php esc_html_e( 'Bulk CSV Catalog Import', 'eosite-shelfgrid-affiliate' ); ?></h2>
+					</div>
+					<div class="eosite-sgrd-form">
+						<label>
+							<span><?php esc_html_e( 'Upload .csv File or Paste CSV Content (header: slug,title,merchant_url,asin,badge,store,image,price,rating,cta,specs,pros,cons,category)', 'eosite-shelfgrid-affiliate' ); ?></span>
+							<input type="file" id="eosite-sgrd-import-csv-file" accept=".csv,text/csv">
+						</label>
+						<textarea rows="4" id="eosite-sgrd-import-csv-text" placeholder="slug,title,merchant_url,asin,badge,price&#10;cloud-host,Cloud Host Pro,https://partner.example.com/host,,Top Pick,$12/mo"></textarea>
+						<label class="eosite-sgrd-inline-check">
+							<input type="checkbox" id="eosite-sgrd-import-replace">
+							<span><?php esc_html_e( 'Replace existing catalog instead of merging by slug', 'eosite-shelfgrid-affiliate' ); ?></span>
+						</label>
+						<div>
+							<button type="button" class="eosite-sgrd-btn eosite-sgrd-btn-primary" id="eosite-sgrd-import-csv-btn"><?php esc_html_e( 'Import CSV Catalog', 'eosite-shelfgrid-affiliate' ); ?></button>
+						</div>
 					</div>
 				</div>
 			</section>
@@ -320,7 +411,40 @@ class Eosite_Sgrd_Admin {
 						<label><span><?php esc_html_e( 'Default CTA Button Label', 'eosite-shelfgrid-affiliate' ); ?></span><input type="text" id="eosite-sgrd-def-cta" value="<?php echo esc_attr( (string) $cfg['default_cta'] ); ?>"></label>
 						<label class="eosite-sgrd-inline-check"><input type="checkbox" id="eosite-sgrd-show-disc" <?php checked( ! empty( $cfg['show_disclosure'] ) ); ?>><span><?php esc_html_e( 'Display Automatic FTC Affiliate Disclosure Below First Card', 'eosite-shelfgrid-affiliate' ); ?></span></label>
 						<label><span><?php esc_html_e( 'FTC Disclosure Copy', 'eosite-shelfgrid-affiliate' ); ?></span><textarea rows="2" id="eosite-sgrd-disc-text"><?php echo esc_textarea( (string) $cfg['disclosure_text'] ); ?></textarea></label>
+						<label class="eosite-sgrd-inline-check"><input type="checkbox" id="eosite-sgrd-weekly-audit" <?php checked( ! empty( $cfg['weekly_audit_enabled'] ) ); ?>><span><?php esc_html_e( 'Enable Weekly WP-Cron Broken Link & 404 Thumbnail Email Digest', 'eosite-shelfgrid-affiliate' ); ?></span></label>
+						<label>
+							<span>
+								<?php
+								esc_html_e( 'Weekly Audit Digest Email (defaults to WordPress admin email if blank)', 'eosite-shelfgrid-affiliate' );
+								if ( $next_cron ) {
+									/* translators: %s: UTC scheduled run time */
+									echo ' · ' . esc_html( sprintf( __( 'Next run: %s UTC', 'eosite-shelfgrid-affiliate' ), gmdate( 'Y-m-d H:i', (int) $next_cron ) ) );
+								}
+								?>
+							</span>
+							<input type="email" id="eosite-sgrd-digest-email" value="<?php echo esc_attr( (string) $cfg['audit_digest_email'] ); ?>" placeholder="editor@example.com">
+						</label>
 						<button type="button" class="eosite-sgrd-btn eosite-sgrd-btn-primary" id="eosite-sgrd-save-cfg-btn"><?php esc_html_e( 'Save ShelfGrid Settings', 'eosite-shelfgrid-affiliate' ); ?></button>
+					</div>
+				</div>
+
+				<div class="eosite-sgrd-panel eosite-sgrd-panel-top">
+					<div class="eosite-sgrd-panel-head">
+						<h2><?php esc_html_e( 'Bulk CSV Catalog Import', 'eosite-shelfgrid-affiliate' ); ?></h2>
+					</div>
+					<div class="eosite-sgrd-form">
+						<label>
+							<span><?php esc_html_e( 'Upload .csv File or Paste CSV Content (header: slug,title,merchant_url,asin,badge,store,image,price,rating,cta,specs,pros,cons,category)', 'eosite-shelfgrid-affiliate' ); ?></span>
+							<input type="file" id="eosite-sgrd-import-csv-file" accept=".csv,text/csv">
+						</label>
+						<textarea rows="4" id="eosite-sgrd-import-csv-text" placeholder="slug,title,merchant_url,asin,badge,price&#10;cloud-host,Cloud Host Pro,https://partner.example.com/host,,Top Pick,$12/mo"></textarea>
+						<label class="eosite-sgrd-inline-check">
+							<input type="checkbox" id="eosite-sgrd-import-replace">
+							<span><?php esc_html_e( 'Replace existing catalog instead of merging by slug', 'eosite-shelfgrid-affiliate' ); ?></span>
+						</label>
+						<div>
+							<button type="button" class="eosite-sgrd-btn eosite-sgrd-btn-primary" id="eosite-sgrd-import-csv-btn"><?php esc_html_e( 'Import CSV Catalog', 'eosite-shelfgrid-affiliate' ); ?></button>
+						</div>
 					</div>
 				</div>
 			</section>

@@ -49,8 +49,10 @@ class Eosite_Sgrd_Catalog {
 			'auto_geo_locale'  => true,
 			'show_disclosure'  => true,
 			'disclosure_text'  => 'Disclosure: Some links on this page are affiliate links. We may earn a commission on qualifying purchases at no extra cost to you.',
-			'default_cta'      => 'Check Current Price',
-			'subtag_prefix'    => 'sgrd',
+			'default_cta'          => 'Check Current Price',
+			'subtag_prefix'        => 'sgrd',
+			'weekly_audit_enabled' => false,
+			'audit_digest_email'   => '',
 		);
 	}
 
@@ -94,8 +96,11 @@ class Eosite_Sgrd_Catalog {
 		$out['show_disclosure'] = ! empty( $in['show_disclosure'] );
 		$out['disclosure_text'] = isset( $in['disclosure_text'] ) ? sanitize_text_field( (string) $in['disclosure_text'] ) : $out['disclosure_text'];
 		$out['default_cta']     = isset( $in['default_cta'] ) ? sanitize_text_field( (string) $in['default_cta'] ) : $out['default_cta'];
-		$sub                    = isset( $in['subtag_prefix'] ) ? sanitize_key( (string) $in['subtag_prefix'] ) : 'sgrd';
-		$out['subtag_prefix']   = '' !== $sub ? $sub : 'sgrd';
+		$sub                         = isset( $in['subtag_prefix'] ) ? sanitize_key( (string) $in['subtag_prefix'] ) : 'sgrd';
+		$out['subtag_prefix']        = '' !== $sub ? $sub : 'sgrd';
+		$out['weekly_audit_enabled'] = ! empty( $in['weekly_audit_enabled'] );
+		$digest_email                = isset( $in['audit_digest_email'] ) ? sanitize_email( trim( (string) $in['audit_digest_email'] ) ) : '';
+		$out['audit_digest_email']   = is_email( $digest_email ) ? $digest_email : '';
 
 		$geo = array();
 		if ( ! empty( $in['geo_tags'] ) && is_array( $in['geo_tags'] ) ) {
@@ -300,10 +305,245 @@ class Eosite_Sgrd_Catalog {
 	}
 
 	/**
-	 * Hook branded /go/{slug} link cloaker into template_redirect.
+	 * Hook branded /go/{slug} link cloaker and weekly compliance audit cron.
 	 */
 	public static function init() {
 		add_action( 'template_redirect', array( __CLASS__, 'maybe_handle_cloaked_redirect' ), 1 );
+		add_action( 'eosite_sgrd_weekly_audit', array( __CLASS__, 'run_scheduled_audit_digest' ) );
+	}
+
+	/**
+	 * Synchronize weekly WP-Cron audit schedule with saved settings.
+	 *
+	 * @param array<string, mixed> $cfg Plugin settings.
+	 */
+	public static function sync_cron_schedule( $cfg ) {
+		wp_clear_scheduled_hook( 'eosite_sgrd_weekly_audit' );
+		if ( ! empty( $cfg['weekly_audit_enabled'] ) ) {
+			wp_schedule_event( time() + HOUR_IN_SECONDS, 'weekly', 'eosite_sgrd_weekly_audit' );
+		}
+	}
+
+	/**
+	 * Execute weekly affiliate compliance & 404 thumbnail audit and send email digest when issues exist.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function run_scheduled_audit_digest() {
+		$report = self::run_health_audit( true );
+		$cfg    = self::get_settings();
+		$to     = ! empty( $cfg['audit_digest_email'] ) ? (string) $cfg['audit_digest_email'] : (string) get_option( 'admin_email', '' );
+		$issues = is_array( $report['issues'] ?? null ) ? $report['issues'] : array();
+
+		if ( ! empty( $issues ) && '' !== $to && is_email( $to ) ) {
+			$site    = (string) wp_parse_url( home_url(), PHP_URL_HOST );
+			$subject = sprintf( '[EOSITE ShelfGrid] Weekly Affiliate Compliance Digest — %s (%d issue(s))', $site, count( $issues ) );
+			$lines   = array(
+				sprintf( 'Site: %s', home_url() ),
+				sprintf( 'Scanned at: %s', (string) ( $report['scanned_at'] ?? '' ) ),
+				sprintf( 'Posts scanned: %d | Links checked: %d | Broken thumbnails (4xx/5xx): %d | Issues: %d', absint( $report['posts_checked'] ?? 0 ), absint( $report['links_checked'] ?? 0 ), absint( $report['broken_images'] ?? 0 ), count( $issues ) ),
+				'',
+				'Top flagged items:',
+			);
+			foreach ( array_slice( $issues, 0, 20 ) as $iss ) {
+				$lines[] = sprintf( '- [%s] %s — %s', strtoupper( (string) ( $iss['severity'] ?? 'medium' ) ), (string) ( $iss['target'] ?? '' ), (string) ( $iss['detail'] ?? '' ) );
+			}
+			$sent = (bool) wp_mail( $to, $subject, implode( "\n", $lines ) );
+			if ( $sent ) {
+				$report['digest_sent_at'] = gmdate( 'Y-m-d H:i:s' ) . ' UTC';
+				update_option( EOSITE_SGRD_OPT_HEALTH, $report, false );
+			}
+		}
+
+		return $report;
+	}
+
+	/**
+	 * Format and neutralize a single RFC 4180 CSV cell against formula injection.
+	 *
+	 * @param mixed $value Raw cell value.
+	 * @return string
+	 */
+	public static function format_csv_cell( $value ) {
+		$str = (string) $value;
+		if ( '' !== $str && in_array( $str[0], array( '=', '+', '-', '@', "\t", "\r" ), true ) ) {
+			$str = "'" . $str;
+		}
+		return '"' . str_replace( '"', '""', $str ) . '"';
+	}
+
+	/**
+	 * Catalog columns used for CSV export/import.
+	 *
+	 * @return array<int, string>
+	 */
+	public static function get_csv_columns() {
+		return array(
+			'slug',
+			'title',
+			'merchant_url',
+			'asin',
+			'badge',
+			'store',
+			'image',
+			'price',
+			'rating',
+			'cta',
+			'specs',
+			'pros',
+			'cons',
+			'category',
+		);
+	}
+
+	/**
+	 * Build a pure in-memory RFC 4180 CSV export of the affiliate catalog.
+	 *
+	 * @return string
+	 */
+	public static function build_catalog_csv() {
+		$catalog = self::get_catalog();
+		$cols    = self::get_csv_columns();
+		$lines   = array();
+		$lines[] = implode( ',', array_map( array( __CLASS__, 'format_csv_cell' ), $cols ) );
+
+		foreach ( $catalog as $prod ) {
+			$row = array();
+			foreach ( $cols as $col ) {
+				$row[] = (string) ( $prod[ $col ] ?? '' );
+			}
+			$lines[] = implode( ',', array_map( array( __CLASS__, 'format_csv_cell' ), $row ) );
+		}
+
+		return implode( "\r\n", $lines ) . "\r\n";
+	}
+
+	/**
+	 * Export catalog as structured JSON payload.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function export_catalog_json() {
+		$catalog = array_values( self::get_catalog() );
+		return array(
+			'plugin'      => 'eosite-shelfgrid-affiliate',
+			'version'     => EOSITE_SGRD_VERSION,
+			'exported_at' => gmdate( 'c' ),
+			'count'       => count( $catalog ),
+			'catalog'     => $catalog,
+		);
+	}
+
+	/**
+	 * Split raw RFC 4180 CSV text into logical records cleanly (preserving quoted newlines, pure in-memory).
+	 *
+	 * @param string $csv_text Raw CSV payload.
+	 * @return array<int, array<int, string|null>>
+	 */
+	public static function parse_csv_records( $csv_text ) {
+		$text = (string) $csv_text;
+		if ( 0 === strpos( $text, "\xEF\xBB\xBF" ) ) {
+			$text = substr( $text, 3 );
+		}
+		$text = str_replace( array( "\r\n", "\r" ), "\n", trim( $text ) );
+		if ( '' === $text ) {
+			return array();
+		}
+
+		$records = array();
+		$len     = strlen( $text );
+		$in_q    = false;
+		$start   = 0;
+
+		for ( $i = 0; $i < $len; $i++ ) {
+			$ch = $text[ $i ];
+			if ( '"' === $ch ) {
+				if ( $in_q && ( $i + 1 ) < $len && '"' === $text[ $i + 1 ] ) {
+					++$i;
+					continue;
+				}
+				$in_q = ! $in_q;
+			} elseif ( "\n" === $ch && ! $in_q ) {
+				$line = substr( $text, $start, $i - $start );
+				if ( '' !== trim( $line ) ) {
+					$records[] = str_getcsv( $line );
+				}
+				$start = $i + 1;
+			}
+		}
+
+		if ( $start < $len ) {
+			$tail = substr( $text, $start );
+			if ( '' !== trim( $tail ) ) {
+				$records[] = str_getcsv( $tail );
+			}
+		}
+
+		return $records;
+	}
+
+	/**
+	 * Bulk import catalog items from raw CSV text using str_getcsv() in memory.
+	 *
+	 * @param string $csv_text Raw CSV content with header row.
+	 * @param bool   $replace  Whether to replace existing catalog instead of merging.
+	 * @return array<string, mixed>
+	 */
+	public static function import_catalog_csv( $csv_text, $replace = false ) {
+		$records = self::parse_csv_records( $csv_text );
+		if ( count( $records ) < 2 ) {
+			return array(
+				'ok'       => false,
+				'imported' => 0,
+				'skipped'  => 0,
+				'message'  => __( 'CSV must include a header row and at least one product row.', 'eosite-shelfgrid-affiliate' ),
+			);
+		}
+
+		$header_raw = array_shift( $records );
+		$headers    = array();
+		foreach ( $header_raw as $idx => $col ) {
+			$headers[ $idx ] = sanitize_key( str_replace( ' ', '_', strtolower( trim( (string) $col ) ) ) );
+		}
+
+		$catalog  = $replace ? array() : self::get_catalog();
+		$imported = 0;
+		$skipped  = 0;
+
+		foreach ( $records as $row ) {
+			$item = array();
+			foreach ( $headers as $idx => $key ) {
+				if ( '' !== $key && isset( $row[ $idx ] ) ) {
+					$val = (string) $row[ $idx ];
+					if ( strlen( $val ) > 1 && "'" === $val[0] && in_array( $val[1], array( '=', '+', '-', '@', "\t", "\r" ), true ) ) {
+						$val = substr( $val, 1 );
+					}
+					$item[ $key ] = $val;
+				}
+			}
+			$norm = self::normalize_product( $item );
+			if ( ! $norm || ( '' === $norm['merchant_url'] && '' === $norm['asin'] ) ) {
+				++$skipped;
+				continue;
+			}
+			$catalog[ $norm['slug'] ] = $norm;
+			++$imported;
+		}
+
+		update_option( EOSITE_SGRD_OPT_CATALOG, $catalog, false );
+
+		return array(
+			'ok'       => $imported > 0,
+			'imported' => $imported,
+			'skipped'  => $skipped,
+			'count'    => count( $catalog ),
+			'message'  => sprintf(
+				/* translators: 1: imported count, 2: skipped count */
+				__( 'Imported %1$d product(s) (%2$d skipped).', 'eosite-shelfgrid-affiliate' ),
+				$imported,
+				$skipped
+			),
+		);
 	}
 
 	/**

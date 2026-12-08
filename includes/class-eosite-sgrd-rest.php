@@ -83,6 +83,26 @@ class Eosite_Sgrd_Rest {
 				'permission_callback' => array( __CLASS__, 'can_manage' ),
 			)
 		);
+
+		register_rest_route(
+			'eosite-sgrd/v1',
+			'/export-catalog',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => array( __CLASS__, 'export_catalog' ),
+				'permission_callback' => array( __CLASS__, 'can_manage' ),
+			)
+		);
+
+		register_rest_route(
+			'eosite-sgrd/v1',
+			'/import-csv',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( __CLASS__, 'import_csv' ),
+				'permission_callback' => array( __CLASS__, 'can_manage' ),
+			)
+		);
 	}
 
 	/**
@@ -114,10 +134,12 @@ class Eosite_Sgrd_Rest {
 		$params = $request->get_json_params();
 		$clean  = Eosite_Sgrd_Catalog::sanitize_settings( is_array( $params ) ? $params : array() );
 		update_option( EOSITE_SGRD_OPT_CFG, $clean, false );
+		Eosite_Sgrd_Catalog::sync_cron_schedule( $clean );
 		return rest_ensure_response(
 			array(
 				'saved'    => true,
 				'settings' => $clean,
+				'next_run' => wp_next_scheduled( 'eosite_sgrd_weekly_audit' ),
 			)
 		);
 	}
@@ -179,5 +201,36 @@ class Eosite_Sgrd_Rest {
 		$params = $request->get_json_params();
 		$probe  = ! empty( $params['probe_images'] );
 		return rest_ensure_response( Eosite_Sgrd_Catalog::run_health_audit( $probe ) );
+	}
+
+	/**
+	 * GET /export-catalog
+	 *
+	 * @return WP_REST_Response
+	 */
+	public static function export_catalog() {
+		return rest_ensure_response( Eosite_Sgrd_Catalog::export_catalog_json() );
+	}
+
+	/**
+	 * POST /import-csv
+	 *
+	 * @param WP_REST_Request $request Request object.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public static function import_csv( WP_REST_Request $request ) {
+		$params  = $request->get_json_params();
+		$csv     = is_array( $params ) && isset( $params['csv'] ) ? (string) $params['csv'] : '';
+		$replace = is_array( $params ) && ! empty( $params['replace'] );
+
+		if ( '' === trim( $csv ) ) {
+			return new WP_Error( 'empty_csv', __( 'Provide CSV catalog text to import.', 'eosite-shelfgrid-affiliate' ), array( 'status' => 400 ) );
+		}
+
+		$res = Eosite_Sgrd_Catalog::import_catalog_csv( $csv, $replace );
+		if ( empty( $res['ok'] ) ) {
+			return new WP_Error( 'csv_import_failed', (string) $res['message'], array( 'status' => 400 ) );
+		}
+		return rest_ensure_response( $res );
 	}
 }
