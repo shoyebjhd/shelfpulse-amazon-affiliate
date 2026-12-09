@@ -1,7 +1,7 @@
 # EOSITE ShelfGrid – Affiliate Product Cards & Link Cloaker
 
 [![Plugin CI](https://github.com/shoyebjhd/shelfpulse-amazon-affiliate/actions/workflows/ci.yml/badge.svg)](https://github.com/shoyebjhd/shelfpulse-amazon-affiliate/actions/workflows/ci.yml)
-![WordPress 6.2–7.1](https://img.shields.io/badge/WordPress-6.2%E2%80%937.1-21759b?style=flat-square)
+![WordPress 6.2–7.2](https://img.shields.io/badge/WordPress-6.2%E2%80%937.2-21759b?style=flat-square)
 ![PHP 7.4–8.3](https://img.shields.io/badge/PHP-7.4%E2%80%938.3-777bb4?style=flat-square)
 ![License GPLv2+](https://img.shields.io/badge/License-GPLv2%2B-10b981?style=flat-square)
 ![Release v2.6.0](https://img.shields.io/badge/Release-v2.6.0-6366f1?style=flat-square)
@@ -19,7 +19,7 @@ Gutenberg affiliate showcase cards, tables & verdicts with branded /go/ cloaking
 - In-Memory Bulk CSV & JSON Catalog Import/Export (`str_getcsv`, zero `fopen()`) and Scheduled Weekly Broken Affiliate Link Digest
 - Native Gutenberg Product Showcase Block (`block.json` API v3), `/go/{slug}` cloaking, `rel="sponsored"`, FTC disclosures & 9-region ASIN geo-routing
 - GitHub Actions PHP 7.4–8.3 CI + CORS-safe WordPress Playground (`git:directory`) live demo blueprint
-- WordPress 7.1 + PHP 8.3 verified: 0 PCP errors, 0 warnings
+- WordPress 7.2 + PHP 8.3 verified: 0 PCP errors, 0 warnings
 
 ## Quick Installation
 
