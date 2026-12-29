@@ -1,6 +1,6 @@
 {
   "$schema": "https://playground.wordpress.net/blueprint-schema.json",
-  "landingPage": "/wp-admin/tools.php?page=eosite-shelfgrid-affiliate",
+  "landingPage": "/wp-admin/tools.php?page=eosite-shelfdeck-affiliate",
   "login": true,
   "preferredVersions": {
     "php": "8.3",

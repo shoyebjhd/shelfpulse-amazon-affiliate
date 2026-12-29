@@ -1,8 +1,8 @@
 <?php
 /**
- * Responsive zero-bloat shortcodes for EOSITE ShelfGrid.
+ * Responsive zero-bloat shortcodes for EOSITE ShelfDeck.
  *
- * @package Eosite_ShelfGrid_Affiliate
+ * @package Eosite_ShelfDeck_Affiliate
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -48,7 +48,7 @@ class Eosite_Sgrd_Shortcodes {
 			return;
 		}
 		register_block_type(
-			EOSITE_SGRD_PATH . 'blocks/shelfgrid',
+			EOSITE_SGRD_PATH . 'blocks/shelfdeck',
 			array(
 				'render_callback' => array( __CLASS__, 'render_block' ),
 			)
@@ -56,7 +56,7 @@ class Eosite_Sgrd_Shortcodes {
 	}
 
 	/**
-	 * Server-side render callback for eosite-shelfgrid/product-showcase block.
+	 * Server-side render callback for eosite-shelfdeck/product-showcase block.
 	 *
 	 * @param array<string, mixed> $attributes Block attributes.
 	 * @return string
@@ -101,7 +101,7 @@ class Eosite_Sgrd_Shortcodes {
 	}
 
 	/**
-	 * Enqueue assets only when a ShelfGrid shortcode renders on screen.
+	 * Enqueue assets only when a ShelfDeck shortcode renders on screen.
 	 */
 	private static function enqueue_once() {
 		if ( ! self::$assets_enqueued ) {
@@ -201,7 +201,7 @@ class Eosite_Sgrd_Shortcodes {
 			array(
 				'ids'   => '',
 				'store' => '',
-				'title' => __( 'Top Recommended Picks', 'eosite-shelfgrid-affiliate' ),
+				'title' => __( 'Top Recommended Picks', 'eosite-shelfdeck-affiliate' ),
 			),
 			$atts,
 			'eosite_sgrd_picks'
@@ -291,10 +291,10 @@ class Eosite_Sgrd_Shortcodes {
 			<table class="eosite-sgrd-compare-table">
 				<thead>
 					<tr>
-						<th><?php esc_html_e( 'Product', 'eosite-shelfgrid-affiliate' ); ?></th>
-						<th><?php esc_html_e( 'Key Highlight', 'eosite-shelfgrid-affiliate' ); ?></th>
-						<th><?php esc_html_e( 'Price / Rating', 'eosite-shelfgrid-affiliate' ); ?></th>
-						<th><?php esc_html_e( 'Action', 'eosite-shelfgrid-affiliate' ); ?></th>
+						<th><?php esc_html_e( 'Product', 'eosite-shelfdeck-affiliate' ); ?></th>
+						<th><?php esc_html_e( 'Key Highlight', 'eosite-shelfdeck-affiliate' ); ?></th>
+						<th><?php esc_html_e( 'Price / Rating', 'eosite-shelfdeck-affiliate' ); ?></th>
+						<th><?php esc_html_e( 'Action', 'eosite-shelfdeck-affiliate' ); ?></th>
 					</tr>
 				</thead>
 				<tbody>
@@ -358,7 +358,7 @@ class Eosite_Sgrd_Shortcodes {
 			</div>
 			<div class="eosite-sgrd-verdict-cols">
 				<div>
-					<h4><?php esc_html_e( 'Pros', 'eosite-shelfgrid-affiliate' ); ?></h4>
+					<h4><?php esc_html_e( 'Pros', 'eosite-shelfdeck-affiliate' ); ?></h4>
 					<ul>
 						<?php foreach ( $pros as $line ) : ?>
 							<li>+ <?php echo esc_html( $line ); ?></li>
@@ -366,7 +366,7 @@ class Eosite_Sgrd_Shortcodes {
 					</ul>
 				</div>
 				<div>
-					<h4><?php esc_html_e( 'Cons', 'eosite-shelfgrid-affiliate' ); ?></h4>
+					<h4><?php esc_html_e( 'Cons', 'eosite-shelfdeck-affiliate' ); ?></h4>
 					<ul>
 						<?php foreach ( $cons as $line ) : ?>
 							<li>− <?php echo esc_html( $line ); ?></li>

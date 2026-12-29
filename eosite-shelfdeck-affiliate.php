@@ -1,16 +1,16 @@
 <?php
 /**
- * Plugin Name:       EOSITE ShelfGrid – Affiliate Product Cards & Link Cloaker
+ * Plugin Name:       EOSITE ShelfDeck – Affiliate Product Cards & Link Cloaker
  * Plugin URI:        https://eosite.com/open-source/
  * Description:       Lightweight affiliate showcase suite with responsive product boxes, comparison tables, pros/cons buyer verdicts, branded /go/ link cloaking, multi-region storefront routing, link compliance auditing, and cookieless click analytics.
- * Version:           2.6.0
+ * Version:           2.6.1
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Abdullah Al Shoyeb
  * Author URI:        https://eosite.com/about/
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       eosite-shelfgrid-affiliate
+ * Text Domain:       eosite-shelfdeck-affiliate
  * Domain Path:       /languages
  */
 
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EOSITE_SGRD_VERSION', '2.6.0' );
+define( 'EOSITE_SGRD_VERSION', '2.6.1' );
 define( 'EOSITE_SGRD_PATH', plugin_dir_path( __FILE__ ) );
 define( 'EOSITE_SGRD_URL', plugin_dir_url( __FILE__ ) );
 define( 'EOSITE_SGRD_BASENAME', plugin_basename( __FILE__ ) );
@@ -34,7 +34,7 @@ require_once EOSITE_SGRD_PATH . 'includes/class-eosite-sgrd-admin.php';
 require_once EOSITE_SGRD_PATH . 'includes/class-eosite-sgrd-cli.php';
 
 /**
- * Retrieve ShelfGrid settings merged with safe defaults.
+ * Retrieve ShelfDeck settings merged with safe defaults.
  *
  * @return array<string, mixed>
  */
@@ -62,7 +62,7 @@ function eosite_sgrd_deactivate() {
 register_deactivation_hook( __FILE__, 'eosite_sgrd_deactivate' );
 
 /**
- * Boot ShelfGrid modules.
+ * Boot ShelfDeck modules.
  */
 function eosite_sgrd_boot() {
 	Eosite_Sgrd_Catalog::init();

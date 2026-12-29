@@ -1,8 +1,8 @@
 <?php
 /**
- * Uninstall cleanup for EOSITE ShelfGrid.
+ * Uninstall cleanup for EOSITE ShelfDeck.
  *
- * @package Eosite_ShelfGrid_Affiliate
+ * @package Eosite_ShelfDeck_Affiliate
  */
 
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {

@@ -2,23 +2,23 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: EOSITE ShelfGrid – Affiliate Product Cards & Link Cloaker 2.6.0\n"
+"Project-Id-Version: EOSITE ShelfDeck – Affiliate Product Cards & Link Cloaker 2.6.1\n"
 "Report-Msgid-Bugs-To: https://eosite.com/open-source/\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Domain: eosite-shelfgrid-affiliate\n"
+"X-Domain: eosite-shelfdeck-affiliate\n"
 
 #: includes/class-eosite-sgrd-admin.php:32
 msgid "Insufficient permissions to export catalog."
 msgstr ""
 
 #: includes/class-eosite-sgrd-admin.php:53
-msgid "EOSITE ShelfGrid"
+msgid "EOSITE ShelfDeck"
 msgstr ""
 
 #: includes/class-eosite-sgrd-admin.php:54
-msgid "ShelfGrid Affiliate"
+msgid "ShelfDeck Affiliate"
 msgstr ""
 
 #: includes/class-eosite-sgrd-admin.php:69
@@ -70,7 +70,7 @@ msgid "EOSITE AFFILIATE PUBLISHING STUDIO"
 msgstr ""
 
 #: includes/class-eosite-sgrd-admin.php:131
-msgid "EOSITE ShelfGrid – Affiliate Product Cards & Link Cloaker"
+msgid "EOSITE ShelfDeck – Affiliate Product Cards & Link Cloaker"
 msgstr ""
 
 #: includes/class-eosite-sgrd-admin.php:132
@@ -350,7 +350,7 @@ msgid "Next run: %s UTC"
 msgstr ""
 
 #: includes/class-eosite-sgrd-admin.php:427
-msgid "Save ShelfGrid Settings"
+msgid "Save ShelfDeck Settings"
 msgstr ""
 
 #: includes/class-eosite-sgrd-catalog.php:499
@@ -366,7 +366,7 @@ msgid "Affiliate link lacks rel=\"sponsored\" disclosure attribute."
 msgstr ""
 
 #: includes/class-eosite-sgrd-catalog.php:723
-msgid "Shortcode references a product slug/ASIN not found in ShelfGrid Catalog."
+msgid "Shortcode references a product slug/ASIN not found in ShelfDeck Catalog."
 msgstr ""
 
 #: includes/class-eosite-sgrd-catalog.php:739

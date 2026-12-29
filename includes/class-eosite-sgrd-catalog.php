@@ -2,7 +2,7 @@
 /**
  * Product catalog, branded /go/ link cloaker, geo-routing, cookieless click stats, and link compliance auditor.
  *
- * @package Eosite_ShelfGrid_Affiliate
+ * @package Eosite_ShelfDeck_Affiliate
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -337,7 +337,7 @@ class Eosite_Sgrd_Catalog {
 
 		if ( ! empty( $issues ) && '' !== $to && is_email( $to ) ) {
 			$site    = (string) wp_parse_url( home_url(), PHP_URL_HOST );
-			$subject = sprintf( '[EOSITE ShelfGrid] Weekly Affiliate Compliance Digest — %s (%d issue(s))', $site, count( $issues ) );
+			$subject = sprintf( '[EOSITE ShelfDeck] Weekly Affiliate Compliance Digest — %s (%d issue(s))', $site, count( $issues ) );
 			$lines   = array(
 				sprintf( 'Site: %s', home_url() ),
 				sprintf( 'Scanned at: %s', (string) ( $report['scanned_at'] ?? '' ) ),
@@ -426,7 +426,7 @@ class Eosite_Sgrd_Catalog {
 	public static function export_catalog_json() {
 		$catalog = array_values( self::get_catalog() );
 		return array(
-			'plugin'      => 'eosite-shelfgrid-affiliate',
+			'plugin'      => 'eosite-shelfdeck-affiliate',
 			'version'     => EOSITE_SGRD_VERSION,
 			'exported_at' => gmdate( 'c' ),
 			'count'       => count( $catalog ),
@@ -496,7 +496,7 @@ class Eosite_Sgrd_Catalog {
 				'ok'       => false,
 				'imported' => 0,
 				'skipped'  => 0,
-				'message'  => __( 'CSV must include a header row and at least one product row.', 'eosite-shelfgrid-affiliate' ),
+				'message'  => __( 'CSV must include a header row and at least one product row.', 'eosite-shelfdeck-affiliate' ),
 			);
 		}
 
@@ -539,7 +539,7 @@ class Eosite_Sgrd_Catalog {
 			'count'    => count( $catalog ),
 			'message'  => sprintf(
 				/* translators: 1: imported count, 2: skipped count */
-				__( 'Imported %1$d product(s) (%2$d skipped).', 'eosite-shelfgrid-affiliate' ),
+				__( 'Imported %1$d product(s) (%2$d skipped).', 'eosite-shelfdeck-affiliate' ),
 				$imported,
 				$skipped
 			),
@@ -703,7 +703,7 @@ class Eosite_Sgrd_Catalog {
 							'post_id'  => (int) $post->ID,
 							'severity' => 'medium',
 							'target'   => $m[1],
-							'detail'   => __( 'Affiliate link lacks rel="sponsored" disclosure attribute.', 'eosite-shelfgrid-affiliate' ),
+							'detail'   => __( 'Affiliate link lacks rel="sponsored" disclosure attribute.', 'eosite-shelfdeck-affiliate' ),
 						);
 					} else {
 						++$healthy_links;
@@ -720,7 +720,7 @@ class Eosite_Sgrd_Catalog {
 								'post_id'  => (int) $post->ID,
 								'severity' => 'high',
 								'target'   => $ref,
-								'detail'   => __( 'Shortcode references a product slug/ASIN not found in ShelfGrid Catalog.', 'eosite-shelfgrid-affiliate' ),
+								'detail'   => __( 'Shortcode references a product slug/ASIN not found in ShelfDeck Catalog.', 'eosite-shelfdeck-affiliate' ),
 							);
 						} else {
 							++$healthy_links;
@@ -736,7 +736,7 @@ class Eosite_Sgrd_Catalog {
 					'post_id'  => 0,
 					'severity' => 'low',
 					'target'   => $slug,
-					'detail'   => __( 'Catalog item has no product thumbnail URL set.', 'eosite-shelfgrid-affiliate' ),
+					'detail'   => __( 'Catalog item has no product thumbnail URL set.', 'eosite-shelfdeck-affiliate' ),
 				);
 			} elseif ( $probe_images && wp_http_validate_url( $item['image'] ) ) {
 				$resp = wp_safe_remote_head(
@@ -754,7 +754,7 @@ class Eosite_Sgrd_Catalog {
 						'severity' => 'high',
 						'target'   => $slug,
 						/* translators: %d: HTTP status code */
-						'detail'   => sprintf( __( 'Catalog product image returned HTTP %d.', 'eosite-shelfgrid-affiliate' ), $code ),
+						'detail'   => sprintf( __( 'Catalog product image returned HTTP %d.', 'eosite-shelfdeck-affiliate' ), $code ),
 					);
 				}
 			}

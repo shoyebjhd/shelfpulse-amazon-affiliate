@@ -36,7 +36,7 @@ jobs:
           find . -maxdepth 3 -name "*.js" -not -path "./.git/*" -print0 | xargs -0 -r -n1 node --check
           python3 - <<'PY'
           import pathlib, re, sys
-          slug = "eosite-shelfgrid-affiliate"
+          slug = "eosite-shelfdeck-affiliate"
           main = pathlib.Path(f"{slug}.php").read_text(encoding="utf-8")
           readme = pathlib.Path("readme.txt").read_text(encoding="utf-8")
           ver = re.search(r"Version:\s*(.+)", main).group(1).strip()

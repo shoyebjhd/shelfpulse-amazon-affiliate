@@ -1,8 +1,8 @@
 <?php
 /**
- * REST API endpoints for EOSITE ShelfGrid Studio & cookieless click beacon.
+ * REST API endpoints for EOSITE ShelfDeck Studio & cookieless click beacon.
  *
- * @package Eosite_ShelfGrid_Affiliate
+ * @package Eosite_ShelfDeck_Affiliate
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -154,7 +154,7 @@ class Eosite_Sgrd_Rest {
 		$params = $request->get_json_params();
 		$norm   = Eosite_Sgrd_Catalog::normalize_product( is_array( $params ) ? $params : array() );
 		if ( ! $norm || ( '' === $norm['merchant_url'] && '' === $norm['asin'] ) ) {
-			return new WP_Error( 'invalid_product', __( 'Provide a valid slug plus either a custom merchant URL or 10-character ASIN.', 'eosite-shelfgrid-affiliate' ), array( 'status' => 400 ) );
+			return new WP_Error( 'invalid_product', __( 'Provide a valid slug plus either a custom merchant URL or 10-character ASIN.', 'eosite-shelfdeck-affiliate' ), array( 'status' => 400 ) );
 		}
 
 		$catalog                  = Eosite_Sgrd_Catalog::get_catalog();
@@ -224,7 +224,7 @@ class Eosite_Sgrd_Rest {
 		$replace = is_array( $params ) && ! empty( $params['replace'] );
 
 		if ( '' === trim( $csv ) ) {
-			return new WP_Error( 'empty_csv', __( 'Provide CSV catalog text to import.', 'eosite-shelfgrid-affiliate' ), array( 'status' => 400 ) );
+			return new WP_Error( 'empty_csv', __( 'Provide CSV catalog text to import.', 'eosite-shelfdeck-affiliate' ), array( 'status' => 400 ) );
 		}
 
 		$res = Eosite_Sgrd_Catalog::import_catalog_csv( $csv, $replace );

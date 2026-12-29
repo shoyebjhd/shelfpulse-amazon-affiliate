@@ -1,8 +1,8 @@
 <?php
 /**
- * WP-CLI commands for EOSITE ShelfGrid.
+ * WP-CLI commands for EOSITE ShelfDeck.
  *
- * @package Eosite_ShelfGrid_Affiliate
+ * @package Eosite_ShelfDeck_Affiliate
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -35,6 +35,6 @@ class Eosite_Sgrd_Cli {
 	 */
 	public function audit( $args, $assoc_args ) {
 		$rep = Eosite_Sgrd_Catalog::run_health_audit( ! empty( $assoc_args['probe-images'] ) );
-		WP_CLI::log( sprintf( 'EOSITE ShelfGrid v%s | Posts: %d | Links Checked: %d | Healthy: %d | Issues: %d', EOSITE_SGRD_VERSION, $rep['posts_checked'], $rep['links_checked'], $rep['healthy_links'], count( $rep['issues'] ) ) );
+		WP_CLI::log( sprintf( 'EOSITE ShelfDeck v%s | Posts: %d | Links Checked: %d | Healthy: %d | Issues: %d', EOSITE_SGRD_VERSION, $rep['posts_checked'], $rep['links_checked'], $rep['healthy_links'], count( $rep['issues'] ) ) );
 	}
 }

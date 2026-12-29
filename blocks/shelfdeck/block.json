@@ -1,14 +1,14 @@
 {
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
-  "name": "eosite-shelfgrid/product-showcase",
+  "name": "eosite-shelfdeck/product-showcase",
   "version": "2.5.0",
-  "title": "EOSITE ShelfGrid Product Showcase",
+  "title": "EOSITE ShelfDeck Product Showcase",
   "category": "widgets",
   "icon": "grid-view",
   "description": "Embed responsive affiliate product cards, quick-picks grids, comparison tables, or pros/cons buyer verdicts with /go/ cloaked links.",
-  "keywords": [ "affiliate", "product", "comparison", "table", "shelfgrid" ],
-  "textdomain": "eosite-shelfgrid-affiliate",
+  "keywords": [ "affiliate", "product", "comparison", "table", "shelfdeck" ],
+  "textdomain": "eosite-shelfdeck-affiliate",
   "editorScript": "file:./index.js",
   "attributes": {
     "layout": {
